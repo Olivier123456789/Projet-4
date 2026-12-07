@@ -12,15 +12,16 @@ struct Enemy
     bool isAlive = true;
 };
 
+struct Bullet
+{
+    SDL_FRect balle = { 0,0,0,0 };
+    bool hasHit = false;
+};
+
 bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
 {
     return a.x < b.x + b.w && a.x + a.w > b.x &&
         a.y < b.y + b.h && a.y + a.h > b.y;
-}
-
-bool hashit(const SDL_FRect& a)
-{
-    return 0;
 }
 
 int main(int, char**)
@@ -43,11 +44,13 @@ int main(int, char**)
     }
 
     SDL_FRect carre{ 337.5f, 105.0f, 25.0f, 50.0f };
+    SDL_FRect point{ 70.5f, 800.0f, 75.0f, 30.0f };
     std::vector<SDL_FRect> platformes{ {0.0f,85.0f, 900.0f, 2.0f}, {0.0f,155.0f, 900.0f, 2.0f} };
     std::vector<Enemy> enemy{ {337.5f,825.0f, 25.0f, 50.0f} };
-    std::vector<SDL_FRect> bullet{};
+    std::vector<Bullet> bullet{};
     int num = 0;
 	int numenemy = 0;
+    int score = 0;
     constexpr float vitesse = 240.0f; // pixels par seconde
     Uint64 precedent = SDL_GetTicksNS();
 
@@ -61,6 +64,8 @@ int main(int, char**)
             }
         }
         if (!enCours) break;
+
+        const std::string infoScore = "SCORE : " + std::to_string(score);
 
         const Uint64 maintenant = SDL_GetTicksNS();
         const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
@@ -80,21 +85,28 @@ int main(int, char**)
         }
         if (touches[SDL_SCANCODE_SPACE])
         {
-            SDL_FRect balle{ carre.x, carre.y, 5.0f, 5.0f };
+            if (bullet.size() > 0)
+            {
+                bullet.pop_back();
+            }
+            Bullet balle({ carre.x, carre.y, 5.0f, 5.0f },false);
             bullet.push_back(balle);
+            bullet[0].hasHit = false;
         }
         if (longueur > 0.0f) {
             carre.x += dx / longueur * vitesse * dt;
         }
         carre.x = std::clamp(carre.x, 0.0f, largeur - carre.w);
         carre.y = std::clamp(carre.y, 0.0f, hauteur - carre.h);
-        if (bullet.size() > num)
+        if (bullet.size() > 0)
         {
-            bullet[num].y += 7;
+            bullet[0].balle.y += 7;
         }
 
         SDL_SetRenderDrawColor(rendu, 20, 30, 48, 255);
         SDL_RenderClear(rendu);
+        SDL_SetRenderDrawColor(rendu, 255, 255, 255, 255);
+        SDL_RenderDebugText(rendu, point.x, point.y,infoScore.c_str());
         SDL_SetRenderDrawColor(rendu, 255, 180, 65, 255);
         SDL_RenderFillRect(rendu, &carre);
         SDL_SetRenderDrawColor(rendu, 255, 255, 255, 255);
@@ -104,27 +116,23 @@ int main(int, char**)
         if (enemy[0].isAlive) {
             SDL_RenderFillRect(rendu, &enemy[0].enemy);
         }
-        if (bullet.size() > 0 && num == 0)
+        if (bullet.size() > 0 && bullet[0].hasHit == false)
         {
             SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-            SDL_RenderFillRect(rendu, &bullet[0]);
-            if (seRecouvrent(bullet[0], enemy[0].enemy) && num == 0 && enemy[0].isAlive)
+            SDL_RenderFillRect(rendu, &bullet[0].balle);
+            if (seRecouvrent(bullet[0].balle, enemy[0].enemy) && num == 0 && enemy[0].isAlive)
             {
                 std::cout << "Collision!" << std::endl;
-                num += 1;
-                bullet.pop_back();
+                bullet[0].hasHit = true;
                 enemy[0].isAlive = false;
+                score += 100;
             }
-            else if (bullet[0].y + bullet[0].h >= hauteur && num == 0)
+            else if (bullet[0].balle.y + bullet[0].balle.h >= hauteur && num == 0)
             {
-                num += 1;
+                bullet[0].hasHit = true;
             }
         }
-        if (num != 0)
-        {
-            bullet.pop_back();
-            num = 0;
-        }
+     
         SDL_RenderPresent(rendu);
         SDL_Delay(16);
     }
