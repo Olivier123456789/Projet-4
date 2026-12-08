@@ -40,6 +40,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
                 bullet.push_back(balle);
                 bullet[0].hasHit = false;
                 canshoot = false;
+                //lectureFichier();
             }
             else
             {
@@ -62,5 +63,41 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
 		{
 			bullet[i].balle.y += 7;
 		}
+	}
+}
+
+void Jeu::lectureFichier()
+{
+	std::string fileName = "assets/Vague1.txt";
+	std::ifstream fichier(fileName);
+	if (fichier.is_open())
+	{
+        int num = 0;
+        int nummax = 0;
+        int xenemy = 0;
+        int yenemy = 0;
+        std::string mot;
+        fichier >> mot;std::cout << mot << std::endl;
+        if (std::stoi(mot) != NAN) nummax = std::stoi(mot);
+        std::cout << nummax;
+        while (fichier >> mot && num < nummax) {
+            if (mot == "x"){
+				fichier >> xenemy;
+				std::cout << "Position x du carre lue depuis le fichier : " << xenemy << std::endl;
+			}
+			if (mot == "y") {
+				fichier >> yenemy;				
+                std::cout << "Position y du carre lue depuis le fichier : " << yenemy << std::endl;
+				enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f });
+				xenemy = 0;
+                yenemy = 0;
+                num += 1;
+			}
+        }
+		fichier.close();
+	}
+	else
+	{
+		std::cout << "Impossible d'ouvrir le fichier " << fileName << std::endl;
 	}
 }

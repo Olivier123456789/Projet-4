@@ -28,6 +28,7 @@ int main(int, char**)
     int score = 0;
     constexpr float vitesse = 240.0f; // pixels par seconde
     Uint64 precedent = SDL_GetTicksNS();
+    jeu.lectureFichier();
 
 
     bool enCours = true;
@@ -39,6 +40,8 @@ int main(int, char**)
         //    }
         //}
         if (!enCours) break;
+
+        
 
         const std::string infoScore = "SCORE : " + std::to_string(score);
 
