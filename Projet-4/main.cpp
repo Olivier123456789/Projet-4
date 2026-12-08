@@ -57,7 +57,7 @@ int main(int, char**)
         
 		jeu.gameplay(dt, largeur, hauteur, vitesse, score, num, touches, longueur, dx, enCours);
 
-        jeu.gameplay(dt, largeur, hauteur, vitesse, touches, longueur, dx);
+        //jeu.gameplay(dt, largeur, hauteur, vitesse, touches, longueur, dx);
 
         if (!dessiner(rendu, jeu, fond_))
         {
