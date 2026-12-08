@@ -17,22 +17,27 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
     SDL_SetRenderDrawColor(render, 255, 180, 65, 255);
     SDL_RenderFillRect(render, &jeu.carre);
     SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
-    if (jeu.enemy[0].isAlive) {
-        SDL_RenderFillRect(render, &jeu.enemy[0].enemy);
-    }
-    if (jeu.bullet.size() > 0 && jeu.bullet[0].hasHit == false)
-    {
-        SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
-        SDL_RenderFillRect(render, &jeu.bullet[0].balle);
-        if (jeu.seRecouvrent(jeu.bullet[0].balle, jeu.enemy[0].enemy) && num == 0 && jeu.enemy[0].isAlive)
-        {
-            jeu.bullet[0].hasHit = true;
-            jeu.enemy[0].isAlive = false;
-            score += 100;
+    for (int i = 0; i < jeu.enemy.size(); ++i) {
+        if (jeu.enemy[i].isAlive) {
+            SDL_RenderFillRect(render, &jeu.enemy[i].enemy);
         }
-        else if (jeu.bullet[0].balle.y + jeu.bullet[0].balle.h >= 900 && num == 0)
+        for (int j = 0; j < jeu.bullet.size(); ++j)
         {
-            jeu.bullet[0].hasHit = true;
+            if (jeu.bullet.size() > 0 && jeu.bullet[j].hasHit == false)
+            {
+                SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
+                SDL_RenderFillRect(render, &jeu.bullet[j].balle);
+                if (jeu.seRecouvrent(jeu.bullet[j].balle, jeu.enemy[i].enemy) && num == 0 && jeu.enemy[i].isAlive)
+                {
+                    jeu.bullet[j].hasHit = true;
+                    jeu.enemy[i].isAlive = false;
+                    score += 100;
+                }
+                else if (jeu.bullet[j].balle.y + jeu.bullet[j].balle.h >= 900 && num == 0)
+                {
+                    jeu.bullet[j].hasHit = true;
+                }
+            }
         }
     }
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
