@@ -31,12 +31,12 @@ int main(int, char**)
 
     bool enCours = true;
     while (enCours) {
-        SDL_Event evenement;
-        while (SDL_PollEvent(&evenement)) {
-            if (evenement.type == SDL_EVENT_QUIT || (evenement.type == SDL_EVENT_KEY_DOWN && evenement.key.scancode == SDL_SCANCODE_ESCAPE)) {
-                enCours = false;
-            }
-        }
+        //SDL_Event evenement;
+        //while (SDL_PollEvent(&evenement)) {
+        //    if (evenement.type == SDL_EVENT_QUIT || (evenement.type == SDL_EVENT_KEY_DOWN && evenement.key.scancode == SDL_SCANCODE_ESCAPE)) {
+        //        enCours = false;
+        //    }
+        //}
         if (!enCours) break;
 
         const std::string infoScore = "SCORE : " + std::to_string(score);
@@ -50,7 +50,7 @@ int main(int, char**)
         float dy = 0.0f;
         const float longueur = std::sqrt(dx * dx);
         
-		jeu.gameplay(dt, largeur, hauteur, vitesse, score, num, touches, longueur, dx);
+		jeu.gameplay(dt, largeur, hauteur, vitesse, score, num, touches, longueur, dx, enCours);
 
         SDL_SetRenderDrawColor(rendu, 20, 30, 48, 255);
         SDL_RenderClear(rendu);
@@ -62,24 +62,30 @@ int main(int, char**)
         SDL_RenderFillRect(rendu, &jeu.platformes[0]);
         SDL_RenderFillRect(rendu, &jeu.platformes[1]);
         SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-        if (jeu.enemy[0].isAlive) {
-            SDL_RenderFillRect(rendu, &jeu.enemy[0].enemy);
-        }
-        if (jeu.bullet.size() > 0 && jeu.bullet[0].hasHit == false)
-        {
-            SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-            SDL_RenderFillRect(rendu, &jeu.bullet[0].balle);
-            if (jeu.seRecouvrent(jeu.bullet[0].balle, jeu.enemy[0].enemy) && num == 0 && jeu.enemy[0].isAlive)
+		for (int i = 0; i < jeu.enemy.size(); ++i) {
+			if (jeu.enemy[i].isAlive) {
+				SDL_RenderFillRect(rendu, &jeu.enemy[i].enemy);
+			}
+            for (int j = 0; j < jeu.bullet.size(); ++j)
             {
-                jeu.bullet[0].hasHit = true;
-                jeu.enemy[0].isAlive = false;
-                score += 100;
-            }
-            else if (jeu.bullet[0].balle.y + jeu.bullet[0].balle.h >= hauteur && num == 0)
-            {
-                jeu.bullet[0].hasHit = true;
-            }
-        }
+                if (jeu.bullet.size() > 0 && jeu.bullet[j].hasHit == false)
+                {
+                    SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
+                    SDL_RenderFillRect(rendu, &jeu.bullet[j].balle);
+                    if (jeu.seRecouvrent(jeu.bullet[j].balle, jeu.enemy[i].enemy) && num == 0 && jeu.enemy[i].isAlive)
+                    {
+                        jeu.bullet[j].hasHit = true;
+                        jeu.enemy[i].isAlive = false;
+                        score += 100;
+                    }
+                    else if (jeu.bullet[j].balle.y + jeu.bullet[j].balle.h >= hauteur && num == 0)
+                    {
+                        jeu.bullet[j].hasHit = true;
+                    }
+                }
+            } 
+		}
+        
      
         SDL_RenderPresent(rendu);
         SDL_Delay(16);
