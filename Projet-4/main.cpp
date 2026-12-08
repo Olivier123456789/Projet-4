@@ -1,4 +1,5 @@
 #include "Jeu.h"
+#include "affichage.h"
 #include <SDL3/SDL_main.h>
 
 int main(int, char**)
@@ -21,10 +22,6 @@ int main(int, char**)
     }
 
     Jeu jeu;
-
-    int num = 0;
-	int numenemy = 0;
-    int score = 0;
     constexpr float vitesse = 240.0f; // pixels par seconde
     Uint64 precedent = SDL_GetTicksNS();
 
@@ -39,7 +36,7 @@ int main(int, char**)
         }
         if (!enCours) break;
 
-        const std::string infoScore = "SCORE : " + std::to_string(score);
+
 
         const Uint64 maintenant = SDL_GetTicksNS();
         const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
@@ -49,39 +46,15 @@ int main(int, char**)
         float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
         float dy = 0.0f;
         const float longueur = std::sqrt(dx * dx);
-        
-		jeu.gameplay(dt, largeur, hauteur, vitesse, score, num, touches, longueur, dx);
 
-        SDL_SetRenderDrawColor(rendu, 20, 30, 48, 255);
-        SDL_RenderClear(rendu);
-        SDL_SetRenderDrawColor(rendu, 255, 255, 255, 255);
-        SDL_RenderDebugText(rendu, jeu.point.x, jeu.point.y, infoScore.c_str());
-        SDL_SetRenderDrawColor(rendu, 255, 180, 65, 255);
-        SDL_RenderFillRect(rendu, &jeu.carre);
-        SDL_SetRenderDrawColor(rendu, 255, 255, 255, 255);
-        SDL_RenderFillRect(rendu, &jeu.platformes[0]);
-        SDL_RenderFillRect(rendu, &jeu.platformes[1]);
-        SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-        if (jeu.enemy[0].isAlive) {
-            SDL_RenderFillRect(rendu, &jeu.enemy[0].enemy);
-        }
-        if (jeu.bullet.size() > 0 && jeu.bullet[0].hasHit == false)
+        jeu.gameplay(dt, largeur, hauteur, vitesse, touches, longueur, dx);
+
+        if (!dessiner(rendu, jeu))
         {
-            SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-            SDL_RenderFillRect(rendu, &jeu.bullet[0].balle);
-            if (jeu.seRecouvrent(jeu.bullet[0].balle, jeu.enemy[0].enemy) && num == 0 && jeu.enemy[0].isAlive)
-            {
-                jeu.bullet[0].hasHit = true;
-                jeu.enemy[0].isAlive = false;
-                score += 100;
-            }
-            else if (jeu.bullet[0].balle.y + jeu.bullet[0].balle.h >= hauteur && num == 0)
-            {
-                jeu.bullet[0].hasHit = true;
-            }
+            SDL_Log("Affichage : %s", SDL_GetError());
+            enCours = false;
+            break;
         }
-     
-        SDL_RenderPresent(rendu);
         SDL_Delay(16);
     }
 

@@ -6,7 +6,7 @@ bool Jeu::seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
         a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score, int num, const bool* touches, float longueur, float dx)
+void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, const bool* touches, float longueur, float dx)
 {
     if (touches[SDL_SCANCODE_UP])
     {
