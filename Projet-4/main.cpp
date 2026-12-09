@@ -6,6 +6,7 @@ int main(int, char**)
 {
     constexpr int largeur = 700;
     constexpr int hauteur = 900;
+    SDL_FRect fond_{ 0,0,largeur,hauteur };
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("Initialisation : %s", SDL_GetError());
