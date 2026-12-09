@@ -57,8 +57,6 @@ int main(int, char**)
         
 		jeu.gameplay(dt, largeur, hauteur, vitesse, score, num, touches, longueur, dx, enCours);
 
-        jeu.gameplay(dt, largeur, hauteur, vitesse, touches, longueur, dx);
-
         if (!dessiner(rendu, jeu, fond_))
         {
             SDL_Log("Affichage : %s", SDL_GetError());
