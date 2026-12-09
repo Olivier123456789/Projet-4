@@ -14,7 +14,7 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu)
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
     SDL_RenderDebugText(render, jeu.point.x, jeu.point.y, infoScore.c_str());
     SDL_SetRenderDrawColor(render, 255, 180, 65, 255);
-    SDL_RenderFillRect(render, &jeu.carre);
+    SDL_RenderFillRect(render, &jeu.player.player);
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
     SDL_RenderFillRect(render, &jeu.platformes[0]);
     SDL_RenderFillRect(render, &jeu.platformes[1]);
@@ -22,6 +22,7 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu)
     for (int i = 0; i < jeu.enemy.size(); ++i) {
         if (jeu.enemy[i].isAlive) {
             SDL_RenderFillRect(render, &jeu.enemy[i].enemy);
+            SDL_RenderFillRect(render, &jeu.enemyBullet[i].balle);
         }
         for (int j = 0; j < jeu.bullet.size(); ++j)
         {
