@@ -36,7 +36,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
             }
             if (bulletCount == 0)
             {
-                Bullet balle({ carre.x, carre.y, 5.0f, 5.0f }, false);
+                Bullet balle({ carre.x, carre.y, 32.0f, 32.0f }, false);
                 bullet.push_back(balle);
                 bullet[0].hasHit = false;
                 canshoot = false;
