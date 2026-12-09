@@ -1,4 +1,4 @@
 3
 Enemie 1 type 1 x 20.0f y 800.0f
-Enemie 2 type 1 x 200.0f y 800.0f
+Enemie 2 type 2 x 200.0f y 800.0f
 Enemie 3 type 1 x 600.0f y 800.0f
