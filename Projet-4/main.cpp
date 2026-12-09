@@ -50,7 +50,7 @@ int main(int, char**)
 
         if (!enCours) break;
 
-		if (!dessiner(rendu, jeu)) {
+		if (!dessiner(rendu, jeu, fond_)) {
 			SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
 			enCours = false;
             break;
