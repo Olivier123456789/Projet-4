@@ -2,32 +2,31 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_Texture* fond, SDL_Texture* Ledge, SDL_Texture* bullet)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_FRect bord1, SDL_FRect bord2, std::vector<SDL_Texture*> texture)
 {
-    
+    chargerImages(render, texture);
     int num = 0;
     int numenemy = 0;
     int score = 0;
 
-    SDL_RenderTexture(render, fond, nullptr, &fond_);
-    SDL_RenderTexture(render, Ledge, nullptr, &jeu.platformes[0]);
-    SDL_RenderTexture(render, Ledge, nullptr, &jeu.platformes[1]);
+    SDL_RenderTexture(render, texture[0], nullptr, &fond_);
+    SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
+    SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
     SDL_SetRenderDrawColor(render, 255, 180, 65, 255);
     SDL_RenderFillRect(render, &jeu.player.player);
-    SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
-    SDL_RenderFillRect(render, &jeu.platformes[0]);
-    SDL_RenderFillRect(render, &jeu.platformes[1]);
+    SDL_RenderTexture(render, texture[1], nullptr, &bord1);
+    SDL_RenderTexture(render, texture[1], nullptr, &bord2);
     SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
     for (int i = 0; i < jeu.enemy.size(); ++i) {
         if (jeu.enemy[i].isAlive) {
             SDL_RenderFillRect(render, &jeu.enemy[i].enemy);
-            SDL_RenderFillRect(render, &jeu.enemyBullet[i].balle);
+            SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemyBullet[i].balle.x, jeu.enemyBullet[i].balle.y, jeu.enemyBullet[i].balle.h, jeu.enemyBullet[i].balle.w));
         }
         for (int j = 0; j < jeu.bullet.size(); ++j)
         {
             if (jeu.bullet.size() > 0 && jeu.bullet[j].hasHit == false)
             {
-                SDL_RenderTexture(render, bullet, nullptr, new SDL_FRect (jeu.bullet[j].balle.x, jeu.bullet[j].balle.y, jeu.bullet[j].balle.h, jeu.bullet[j].balle.w));
+                SDL_RenderTexture(render, texture[2], nullptr, new SDL_FRect (jeu.bullet[j].balle.x, jeu.bullet[j].balle.y, jeu.bullet[j].balle.h, jeu.bullet[j].balle.w));
                 if (jeu.seRecouvrent(jeu.bullet[j].balle, jeu.enemy[i].enemy) && num == 0 && jeu.enemy[i].isAlive)
                 {
                     jeu.bullet[j].hasHit = true;
@@ -65,3 +64,16 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     if (!image) SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
     return image;
 }
+
+ void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*> texture)
+{
+    SDL_Texture* fond = chargerImage(rendu, "Fond-1.png");
+    SDL_Texture* Ledge = chargerImage(rendu, "Ledge.png");
+    SDL_Texture* bulletPlayer = chargerImage(rendu, "pixil-frame-0.png");
+    SDL_Texture* bulletEnemy = chargerImage(rendu, "pixel-fireball.png");
+    texture.push_back(fond);
+    texture.push_back(Ledge);
+    texture.push_back(bulletPlayer);
+    texture.push_back(bulletEnemy);
+}
+
