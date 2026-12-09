@@ -7,7 +7,6 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_Texture* fond
     
     int num = 0;
     int numenemy = 0;
-    int score = 0;
 
     SDL_RenderTexture(render, fond, nullptr, &fond_);
     SDL_RenderTexture(render, Ledge, nullptr, &jeu.platformes[0]);
@@ -35,7 +34,7 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_Texture* fond
 					if (jeu.enemy[i].HP <= 0)
 					{
 						jeu.enemy[i].isAlive = false;
-						score += 100;
+						jeu.player.score += 100;
 					}
                 }
                 else if (jeu.bullet[j].balle.y + jeu.bullet[j].balle.h >= 900 && num == 0)
@@ -45,7 +44,7 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_Texture* fond
             }
         }
     }
-    const std::string infoScore = "SCORE : " + std::to_string(score);
+    const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
     const std::string infoPV = "PV  x " + std::to_string(jeu.player.HP);
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
     return SDL_RenderDebugText(render, jeu.point.x, jeu.point.y, infoScore.c_str())

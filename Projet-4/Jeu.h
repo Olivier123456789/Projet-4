@@ -23,6 +23,7 @@ struct Player
 {
 	SDL_FRect player = { 0, 0, 0, 0 };
 	int HP = 3;
+	int score = 0;
 	bool isAlive = true;
 	bool isHit = false;
 };
@@ -31,8 +32,10 @@ struct Enemy
 {
 	SDL_FRect enemy = {0, 0, 0, 0};
 	int HP = 1;
+	int attack = 1;
 	TypeEnemy type;
 	bool isAlive = true;
+	bool right = false;
 };
 
 struct Bullet
@@ -56,11 +59,12 @@ public:
 	std::vector<Enemy> enemy{};
 	std::vector<Bullet> bullet{};
 	std::vector<EnemyBullet> enemyBullet{};
-	void gameplay(float dt, int largeur, int hauteur, float vitesse, int& score, int num, const bool* touches, float longueur, float dx, bool& enCours);
+	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours);
 	void enemyShoot(bool& enCours, int hauteur);
 	void enemyMovement(float dt, int largeur, int hauteur, float vitesse);
 	void lectureFichier();
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
+	bool collision(int a, int b);
 	bool canshoot = true;
 };
 
