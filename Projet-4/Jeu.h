@@ -58,6 +58,7 @@ public:
 	std::vector<EnemyBullet> enemyBullet{};
 	void gameplay(float dt, int largeur, int hauteur, float vitesse, int& score, int num, const bool* touches, float longueur, float dx, bool& enCours);
 	void enemyShoot(bool& enCours, int hauteur);
+	void enemyMovement(float dt, int largeur, int hauteur, float vitesse);
 	void lectureFichier();
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
 	bool canshoot = true;

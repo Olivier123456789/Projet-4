@@ -39,6 +39,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
                 Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
                 bullet.push_back(balle);
                 bullet[0].hasHit = false;
+				std::cout << enemy[1].type << std::endl;
                 canshoot = false;
                 //lectureFichier();
             }
@@ -49,6 +50,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
         }
 	}
 	enemyShoot(enCours, hauteur);
+	enemyMovement(dt, largeur, hauteur, vitesse);
     if (longueur > 0.0f) {
         player.player.x += dx / longueur * vitesse * dt;
     }
@@ -105,6 +107,25 @@ void Jeu::enemyShoot(bool& enCours, int hauteur)
             }
         }
     }
+}
+
+void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse)
+{
+	for (int i = 0; i < enemy.size(); ++i)
+	{
+		if (enemy[i].isAlive && enemy[i].type == Type1)
+		{
+			enemy[i].enemy.y -= 0.2f * vitesse * dt;
+		}
+		if (enemy[i].isAlive && enemy[i].type == Type2)
+		{
+			enemy[i].enemy.x -= 0.1f * vitesse * dt;
+		}
+		if (enemy[i].isAlive && enemy[i].type == Type2 && enemy[i].enemy.x <= 0)
+		{
+            dt = -dt;
+		}
+	}
 }
 
 void Jeu::lectureFichier()
