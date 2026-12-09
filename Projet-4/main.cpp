@@ -34,15 +34,6 @@ int main(int, char**)
 
     bool enCours = true;
     while (enCours) {
-        //SDL_Event evenement;
-        //while (SDL_PollEvent(&evenement)) {
-        //    if (evenement.type == SDL_EVENT_QUIT || (evenement.type == SDL_EVENT_KEY_DOWN && evenement.key.scancode == SDL_SCANCODE_ESCAPE)) {
-        //        enCours = false;
-        //    }
-        //}
-        if (!enCours) break;
-
-        
 
         const std::string infoScore = "SCORE : " + std::to_string(score);
 
@@ -57,10 +48,11 @@ int main(int, char**)
         
 		jeu.gameplay(dt, largeur, hauteur, vitesse, score, num, touches, longueur, dx, enCours);
 
-        if (!dessiner(rendu, jeu, fond_))
-        {
-            SDL_Log("Affichage : %s", SDL_GetError());
-            enCours = false;
+        if (!enCours) break;
+
+		if (!dessiner(rendu, jeu, fond_)) {
+			SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
+			enCours = false;
             break;
 		}
         SDL_Delay(16);

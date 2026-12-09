@@ -15,11 +15,15 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
     SDL_RenderTexture(render, Ledge, nullptr, &jeu.platformes[0]);
     SDL_RenderTexture(render, Ledge, nullptr, &jeu.platformes[1]);
     SDL_SetRenderDrawColor(render, 255, 180, 65, 255);
-    SDL_RenderFillRect(render, &jeu.carre);
+    SDL_RenderFillRect(render, &jeu.player.player);
+    SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
+    SDL_RenderFillRect(render, &jeu.platformes[0]);
+    SDL_RenderFillRect(render, &jeu.platformes[1]);
     SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
     for (int i = 0; i < jeu.enemy.size(); ++i) {
         if (jeu.enemy[i].isAlive) {
             SDL_RenderFillRect(render, &jeu.enemy[i].enemy);
+            SDL_RenderFillRect(render, &jeu.enemyBullet[i].balle);
         }
         for (int j = 0; j < jeu.bullet.size(); ++j)
         {

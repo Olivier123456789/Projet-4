@@ -17,11 +17,11 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
                 }
         if (touches[SDL_SCANCODE_UP])
         {
-            carre.y = 35.0f;
+            player.player.y = 35.0f;
         }
         if (touches[SDL_SCANCODE_DOWN])
         {
-            carre.y = 105.0f;
+            player.player.y = 105.0f;
         }
         if (touches[SDL_SCANCODE_SPACE] && !e.key.repeat && canshoot)
         {
@@ -48,11 +48,12 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
             }
         }
 	}
+	enemyShoot(enCours, hauteur);
     if (longueur > 0.0f) {
-        carre.x += dx / longueur * vitesse * dt;
+        player.player.x += dx / longueur * vitesse * dt;
     }
-    carre.x = std::clamp(carre.x, 0.0f, largeur - carre.w);
-    carre.y = std::clamp(carre.y, 0.0f, hauteur - carre.h);
+    player.player.x = std::clamp(player.player.x, 0.0f, largeur - player.player.w);
+    player.player.y = std::clamp(player.player.y, 0.0f, hauteur - player.player.h);
     if (!canshoot)
     {
         canshoot = true;
@@ -66,6 +67,46 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
 	}
 }
 
+void Jeu::enemyShoot(bool& enCours, int hauteur)
+{
+    for (int i = 0; i < enemy.size(); ++i)
+    {
+        if (enemyBullet.size() < enemy.size())
+        {
+            EnemyBullet balle({ enemy[i].enemy.x, enemy[i].enemy.y, 5.0f, 5.0f }, false);
+            enemyBullet.push_back(balle);
+        }
+        if (enemyBullet[i].balle.y <= 0 && enemy[i].isAlive || seRecouvrent(enemyBullet[i].balle, player.player) && enemy[i].isAlive)
+        {
+            enemyBullet[i].hasHit = true;
+        }
+        if (enemyBullet[i].hasHit == true && enemy[i].isAlive)
+        {
+            enemyBullet[i].balle.x = enemy[i].enemy.x;
+            enemyBullet[i].balle.y = enemy[i].enemy.y;
+            enemyBullet[i].hasHit = false;
+        }
+        else if (enemy[i].isAlive)
+        {
+            enemyBullet[i].balle.y -= 7;
+        }
+        else if (!enemy[i].isAlive)
+        {
+            enemyBullet[i].balle = { 0, 0, 0, 0 };
+        }
+        if (seRecouvrent(enemyBullet[i].balle, player.player) && enemyBullet[i].hasHit == false)
+        {
+            player.HP -= 1;
+            enemyBullet[i].hasHit = true;
+            if (player.HP <= 0)
+            {
+                player.isAlive = false;
+                enCours = false;
+            }
+        }
+    }
+}
+
 void Jeu::lectureFichier()
 {
 	std::string fileName = "assets/Vague1.txt";
@@ -76,11 +117,16 @@ void Jeu::lectureFichier()
         int nummax = 0;
         int xenemy = 0;
         int yenemy = 0;
+        int typeenemey = 0;
         std::string mot;
         fichier >> mot;std::cout << mot << std::endl;
         if (std::stoi(mot) != NAN) nummax = std::stoi(mot);
         std::cout << nummax;
         while (fichier >> mot && num < nummax) {
+            if (mot == "type") {
+                fichier >> typeenemey;
+                std::cout << "Type de l'ennemi lu depuis le fichier : " << typeenemey << std::endl;
+            }
             if (mot == "x"){
 				fichier >> xenemy;
 				std::cout << "Position x du carre lue depuis le fichier : " << xenemy << std::endl;
@@ -88,7 +134,7 @@ void Jeu::lectureFichier()
 			if (mot == "y") {
 				fichier >> yenemy;				
                 std::cout << "Position y du carre lue depuis le fichier : " << yenemy << std::endl;
-				enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f });
+				enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f, static_cast<TypeEnemy>(typeenemey) });
 				xenemy = 0;
                 yenemy = 0;
                 num += 1;
