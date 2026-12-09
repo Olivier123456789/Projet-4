@@ -41,7 +41,6 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
                 bullet[0].hasHit = false;
 				std::cout << enemy[1].type << std::endl;
                 canshoot = false;
-                //lectureFichier();
             }
             else
             {
