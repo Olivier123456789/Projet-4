@@ -31,8 +31,12 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_Texture* fond
                 if (jeu.seRecouvrent(jeu.bullet[j].balle, jeu.enemy[i].enemy) && num == 0 && jeu.enemy[i].isAlive)
                 {
                     jeu.bullet[j].hasHit = true;
-                    jeu.enemy[i].isAlive = false;
-                    score += 100;
+					jeu.enemy[i].HP -= 1;
+					if (jeu.enemy[i].HP <= 0)
+					{
+						jeu.enemy[i].isAlive = false;
+						score += 100;
+					}
                 }
                 else if (jeu.bullet[j].balle.y + jeu.bullet[j].balle.h >= 900 && num == 0)
                 {
