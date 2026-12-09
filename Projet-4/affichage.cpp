@@ -2,11 +2,9 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_Texture* fond, SDL_Texture* Ledge, SDL_Texture* bullet)
 {
-    SDL_Texture* fond = chargerImage(render, "Fond-1.png");
-    SDL_Texture* Ledge = chargerImage(render, "Ledge.png");
-    SDL_Texture* bulletPlayer = chargerImage(render, "pixil-frame-0.png");
+    
     int num = 0;
     int numenemy = 0;
     int score = 0;
@@ -29,7 +27,7 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
         {
             if (jeu.bullet.size() > 0 && jeu.bullet[j].hasHit == false)
             {
-                SDL_RenderTexture(render, bulletPlayer, nullptr, new SDL_FRect (jeu.bullet[j].balle.x, jeu.bullet[j].balle.y, jeu.bullet[j].balle.h, jeu.bullet[j].balle.w));
+                SDL_RenderTexture(render, bullet, nullptr, new SDL_FRect (jeu.bullet[j].balle.x, jeu.bullet[j].balle.y, jeu.bullet[j].balle.h, jeu.bullet[j].balle.w));
                 if (jeu.seRecouvrent(jeu.bullet[j].balle, jeu.enemy[i].enemy) && num == 0 && jeu.enemy[i].isAlive)
                 {
                     jeu.bullet[j].hasHit = true;
@@ -44,8 +42,10 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
         }
     }
     const std::string infoScore = "SCORE : " + std::to_string(score);
+    const std::string infoPV = "PV  x " + std::to_string(jeu.player.HP);
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
     return SDL_RenderDebugText(render, jeu.point.x, jeu.point.y, infoScore.c_str())
+    && SDL_RenderDebugText(render, jeu.point.x, jeu.point.y - 20, infoPV.c_str())
     && SDL_RenderPresent(render);
     
 }
