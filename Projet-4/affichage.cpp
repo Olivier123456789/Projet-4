@@ -10,7 +10,6 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
     int num = 0;
     int numenemy = 0;
     int score = 0;
-    const std::string infoScore = "SCORE : " + std::to_string(score);
 
     SDL_RenderTexture(render, fond, nullptr, &fond_);
     SDL_RenderTexture(render, Ledge, nullptr, &jeu.platformes[0]);
@@ -26,8 +25,6 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
         {
             if (jeu.bullet.size() > 0 && jeu.bullet[j].hasHit == false)
             {
-                SDL_FRect zoom{ 7,10,18,19 };
-                const SDL_FRect* bulletA = &zoom;
                 SDL_RenderTexture(render, bulletPlayer, nullptr, new SDL_FRect (jeu.bullet[j].balle.x, jeu.bullet[j].balle.y, jeu.bullet[j].balle.h, jeu.bullet[j].balle.w));
                 if (jeu.seRecouvrent(jeu.bullet[j].balle, jeu.enemy[i].enemy) && num == 0 && jeu.enemy[i].isAlive)
                 {
@@ -42,9 +39,10 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_)
             }
         }
     }
+    const std::string infoScore = "SCORE : " + std::to_string(score);
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
-    SDL_RenderDebugText(render, jeu.point.x, jeu.point.y, infoScore.c_str());
-    return SDL_RenderPresent(render);
+    return SDL_RenderDebugText(render, jeu.point.x, jeu.point.y, infoScore.c_str())
+    && SDL_RenderPresent(render);
     
 }
 
