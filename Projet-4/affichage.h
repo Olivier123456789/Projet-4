@@ -10,11 +10,20 @@ struct assets
 	SDL_FRect border2_{ 675,0,700,900 };
 };
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture);
+struct Parallaxe
+{
+	SDL_FRect fond_{ 0,900,700,900 };
+	SDL_FRect border1_{ -675,900,700,900 };
+	SDL_FRect border2_{ 675,900,700,900 };
+};
+
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture);
 
 SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom);
 
 void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*>& texture);
+
+void parallaxe(SDL_Renderer* rendu, assets& f, Parallaxe& p, float vitesse, float dt);
 
 
 

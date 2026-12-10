@@ -9,6 +9,7 @@ int main(int, char**)
     constexpr int hauteur = 900;
     
 	assets asset;
+	Parallaxe parallax;
     
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -24,9 +25,9 @@ int main(int, char**)
         SDL_Quit();
         return 1;
     }
-    
 
     std::vector<SDL_Texture*> texture{};
+    chargerImages(rendu, texture);
 
     Jeu jeu;
 
@@ -56,11 +57,12 @@ int main(int, char**)
 
         if (!enCours) break;
 
-		if (!dessiner(rendu, jeu, asset, texture)) {
+		if (!dessiner(rendu, jeu, asset, parallax, texture)) {
 			SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
 			enCours = false;
             break;
 		}
+		parallaxe(rendu, asset, parallax, vitesse, dt);
         SDL_Delay(16);
     }
 

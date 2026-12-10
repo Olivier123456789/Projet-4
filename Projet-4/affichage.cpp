@@ -2,20 +2,23 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture)
 {
-    chargerImages(render, texture);
+    
     int num = 0;
     int numenemy = 0;
     int score = 0;
 
     SDL_RenderTexture(render, texture[0], nullptr, &f.fond_);
+	SDL_RenderTexture(render, texture[0], nullptr, &parallax.fond_);
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
     SDL_SetRenderDrawColor(render, 255, 180, 65, 255);
     SDL_RenderFillRect(render, &jeu.player.player);
     SDL_RenderTexture(render, texture[1], nullptr, &f.border1_);
+	SDL_RenderTexture(render, texture[1], nullptr, &parallax.border1_);
     SDL_RenderTexture(render, texture[1], nullptr, &f.border2_);
+	SDL_RenderTexture(render, texture[1], nullptr, &parallax.border2_);
     SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
     for (int i = 0; i < jeu.enemy.size(); ++i) {
         if (jeu.enemy[i].isAlive) {
@@ -77,3 +80,36 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     texture.push_back(bulletEnemy);
 }
 
+ void parallaxe(SDL_Renderer* rendu, assets& f, Parallaxe& p, float vitesse, float dt)
+ {
+     f.fond_.y -= vitesse * dt * 0.2;
+     p.fond_.y -= vitesse * dt * 0.2;
+     f.border1_.y -= vitesse * dt * 0.5;
+     p.border1_.y -= vitesse * dt * 0.5;
+     f.border2_.y -= vitesse * dt * 0.5;
+     p.border2_.y -= vitesse * dt * 0.5;
+     if (f.fond_.y <= -900)
+     {
+         f.fond_.y = 900;
+     }
+     if (f.border1_.y <= -900)
+     {
+         f.border1_.y = 900;
+     }
+     if (f.border2_.y <= -900)
+     {
+         f.border2_.y = 900;
+     }
+     if (p.fond_.y <= -900)
+     {
+         p.fond_.y = 900;
+     }
+     if (p.border1_.y <= -900)
+     {
+         p.border1_.y = 900;
+     }
+     if (p.border2_.y <= -900)
+     {
+         p.border2_.y = 900;
+     }
+ }
