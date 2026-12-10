@@ -75,7 +75,7 @@ void Jeu::enemyShoot(bool& enCours, int hauteur)
     {
         if (enemyBullet.size() < enemy.size())
         {
-            EnemyBullet balle({ enemy[i].enemy.x, enemy[i].enemy.y, 5.0f, 5.0f }, false);
+            EnemyBullet balle({ enemy[i].enemy.x, enemy[i].enemy.y, 32.0f, 32.0f }, false);
             enemyBullet.push_back(balle);
         }
         if (enemyBullet[i].balle.y <= 0 && enemy[i].isAlive || seRecouvrent(enemyBullet[i].balle, player.player) && enemy[i].isAlive)

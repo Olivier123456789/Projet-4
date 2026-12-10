@@ -7,7 +7,10 @@ int main(int, char**)
     
     constexpr int largeur = 700;
     constexpr int hauteur = 900;
-    SDL_FRect fond_{ 0,0,largeur,hauteur };
+    
+	assets asset;
+	Parallaxe parallax;
+    
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("Initialisation : %s", SDL_GetError());
@@ -22,9 +25,9 @@ int main(int, char**)
         SDL_Quit();
         return 1;
     }
-    SDL_Texture* fond = chargerImage(rendu, "Fond-1.png");
-    SDL_Texture* Ledge = chargerImage(rendu, "Ledge.png");
-    SDL_Texture* bulletPlayer = chargerImage(rendu, "pixil-frame-0.png");
+
+    std::vector<SDL_Texture*> texture{};
+    chargerImages(rendu, texture);
 
     Jeu jeu;
 
@@ -54,11 +57,12 @@ int main(int, char**)
 
         if (!enCours) break;
 
-		if (!dessiner(rendu, jeu, fond_, fond, Ledge, bulletPlayer)) {
+		if (!dessiner(rendu, jeu, asset, parallax, texture)) {
 			SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
 			enCours = false;
             break;
 		}
+		parallaxe(rendu, asset, parallax, vitesse, dt);
         SDL_Delay(16);
     }
 
