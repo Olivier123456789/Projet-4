@@ -3,7 +3,14 @@
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_FRect bord1, SDL_FRect bord2, std::vector<SDL_Texture*>& texture);
+struct assets
+{
+	SDL_FRect fond_{ 0,0,700,900 };
+	SDL_FRect border1_{ -675,0,700,900 };
+	SDL_FRect border2_{ 675,0,700,900 };
+};
+
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture);
 
 SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom);
 

@@ -2,20 +2,20 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_FRect bord1, SDL_FRect bord2, std::vector<SDL_Texture*>& texture)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture)
 {
     chargerImages(render, texture);
     int num = 0;
     int numenemy = 0;
     int score = 0;
 
-    SDL_RenderTexture(render, texture[0], nullptr, &fond_);
+    SDL_RenderTexture(render, texture[0], nullptr, &f.fond_);
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
     SDL_SetRenderDrawColor(render, 255, 180, 65, 255);
     SDL_RenderFillRect(render, &jeu.player.player);
-    SDL_RenderTexture(render, texture[1], nullptr, &bord1);
-    SDL_RenderTexture(render, texture[1], nullptr, &bord2);
+    SDL_RenderTexture(render, texture[1], nullptr, &f.border1_);
+    SDL_RenderTexture(render, texture[1], nullptr, &f.border2_);
     SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
     for (int i = 0; i < jeu.enemy.size(); ++i) {
         if (jeu.enemy[i].isAlive) {

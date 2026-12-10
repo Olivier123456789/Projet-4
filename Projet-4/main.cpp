@@ -7,9 +7,8 @@ int main(int, char**)
     
     constexpr int largeur = 700;
     constexpr int hauteur = 900;
-    SDL_FRect fond_{ 0,0,largeur,hauteur };
-    SDL_FRect border1_{ -675,0,largeur,hauteur };
-    SDL_FRect border2_{ 675,0,largeur,hauteur };
+    
+	assets asset;
     
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -57,7 +56,7 @@ int main(int, char**)
 
         if (!enCours) break;
 
-		if (!dessiner(rendu, jeu, fond_, border1_, border2_, texture)) {
+		if (!dessiner(rendu, jeu, asset, texture)) {
 			SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
 			enCours = false;
             break;
