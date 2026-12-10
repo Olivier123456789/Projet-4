@@ -2,7 +2,7 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_FRect bord1, SDL_FRect bord2, std::vector<SDL_Texture*> texture)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, SDL_FRect fond_, SDL_FRect bord1, SDL_FRect bord2, std::vector<SDL_Texture*>& texture)
 {
     chargerImages(render, texture);
     int num = 0;
@@ -65,7 +65,7 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     return image;
 }
 
- void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*> texture)
+ void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*>& texture)
 {
     SDL_Texture* fond = chargerImage(rendu, "Fond-1.png");
     SDL_Texture* Ledge = chargerImage(rendu, "Ledge.png");
