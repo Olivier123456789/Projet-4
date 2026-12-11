@@ -19,6 +19,14 @@ enum TypeEnemy
 	Type3
 };
 
+enum TypeScreen
+{
+	Game,
+	Pause,
+	Victory,
+	GameOver
+};
+
 struct Player
 {
 	SDL_FRect player = { 0, 0, 0, 0 };
@@ -59,7 +67,7 @@ public:
 	std::vector<Enemy> enemy{};
 	std::vector<Bullet> bullet{};
 	std::vector<EnemyBullet> enemyBullet{};
-	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours);
+	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen);
 	void enemyShoot(bool& enCours, int hauteur);
 	void enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours);
 	void lectureFichier();
