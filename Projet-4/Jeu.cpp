@@ -76,7 +76,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, c
         player.player.x = player.player.x + player.player.w;
         player.player.w = -(player.player.w);
 	}
-	enemyShoot(enCours, hauteur);
+	enemyShoot(enCours, hauteur,screen);
 	enemyMovement(dt, largeur, hauteur, vitesse, enCours);
     if (longueur > 0.0f) {
         player.player.x += dx / longueur * vitesse * dt;
@@ -106,8 +106,14 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, c
                     if (enemy[i].HP <= 0)
                     {
                         enemy[i].isAlive = false;
+                        player.kills += 1;
                         player.score += 100;
                     }
+                }
+                if (player.kills == enemy.size())
+                {
+                    screen = Victory;
+                    enCours = false;
                 }
                 else if (bullet[j].balle.y + bullet[j].balle.h >= 900 && num == 0)
                 {
@@ -118,7 +124,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, c
     }
 }
 
-void Jeu::enemyShoot(bool& enCours, int hauteur)
+void Jeu::enemyShoot(bool& enCours, int hauteur, TypeScreen& screen)
 {
     for (int i = 0; i < enemy.size(); ++i)
     {
@@ -152,6 +158,7 @@ void Jeu::enemyShoot(bool& enCours, int hauteur)
             if (player.HP <= 0)
             {
                 player.isAlive = false;
+                screen = GameOver;
                 enCours = false;
             }
         }

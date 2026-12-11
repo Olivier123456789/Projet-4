@@ -64,6 +64,14 @@ int main(int, char**)
 		parallaxe(rendu, asset, parallax, vitesse, dt);
         SDL_Delay(16);
     }
+    if (screen == GameOver)
+    {
+        std::cout << "GAMEOVER!!!";
+    }
+    else if (screen == Victory)
+    {
+        std::cout << "VICTORY!!!";
+    }
 
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);

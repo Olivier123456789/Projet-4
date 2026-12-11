@@ -31,6 +31,7 @@ struct Player
 {
 	SDL_FRect player = { 0, 0, 0, 0 };
 	int HP = 3;
+	int kills = 0;
 	int score = 0;
 	bool isAlive = true;
 	bool isHit = false;
@@ -68,7 +69,7 @@ public:
 	std::vector<Bullet> bullet{};
 	std::vector<EnemyBullet> enemyBullet{};
 	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen);
-	void enemyShoot(bool& enCours, int hauteur);
+	void enemyShoot(bool& enCours, int hauteur, TypeScreen& screen);
 	void enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours);
 	void lectureFichier();
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
