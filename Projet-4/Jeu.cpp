@@ -68,6 +68,14 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, c
 			}
         }
 	}
+	if (dx < 0.0f) {
+        player.player.x = player.player.x + player.player.w;
+        player.player.w = -(player.player.w);
+	}
+	else if (dx > 0.0f) {
+        player.player.x = player.player.x + player.player.w;
+        player.player.w = -(player.player.w);
+	}
 	enemyShoot(enCours, hauteur);
 	enemyMovement(dt, largeur, hauteur, vitesse, enCours);
     if (longueur > 0.0f) {
