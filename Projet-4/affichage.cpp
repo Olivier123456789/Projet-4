@@ -13,8 +13,8 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
 	SDL_RenderTexture(render, texture[0], nullptr, &parallax.fond_);
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
-    SDL_SetRenderDrawColor(render, 255, 180, 65, 255);
-    SDL_RenderFillRect(render, &jeu.player.player);
+    SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
+
     SDL_RenderTexture(render, texture[1], nullptr, &f.border1_);
 	SDL_RenderTexture(render, texture[1], nullptr, &parallax.border1_);
     SDL_RenderTexture(render, texture[1], nullptr, &f.border2_);
@@ -74,10 +74,12 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     SDL_Texture* Ledge = chargerImage(rendu, "Ledge.png");
     SDL_Texture* bulletPlayer = chargerImage(rendu, "pixil-frame-0.png");
     SDL_Texture* bulletEnemy = chargerImage(rendu, "pixel-fireball.png");
+    SDL_Texture* player = chargerImage(rendu, "player-frame.png");
     texture.push_back(fond);
     texture.push_back(Ledge);
     texture.push_back(bulletPlayer);
     texture.push_back(bulletEnemy);
+    texture.push_back(player);
 }
 
  void parallaxe(SDL_Renderer* rendu, assets& f, Parallaxe& p, float vitesse, float dt)
