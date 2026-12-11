@@ -32,8 +32,27 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
             }
         }
     
+        if (screen == GameOver)
+        {
+            SDL_RenderClear(render);
+            SDL_SetRenderDrawColor(render, 30, 0, 75, 255);
+            SDL_RenderFillRect(render, &f.gameOver_);
+            SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
+            return SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "GAME OVER")
+                && SDL_RenderPresent(render);
+        }
+
+        else if (screen == Victory)
+        {
+            SDL_RenderClear(render);
+            SDL_SetRenderDrawColor(render, 30, 0, 75, 255);
+            SDL_RenderFillRect(render, &f.gameOver_);
+            SDL_SetRenderDrawColor(render, 0, 255, 0, 255);
+            return SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "VICTOIRE !")
+                && SDL_RenderPresent(render);
+        }
     
-    SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
+    SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
     SDL_RenderTexture(render, texture[5], nullptr, &f.lives_);
     return SDL_RenderDebugText(render, jeu.point.x, jeu.point.y, infoScore.c_str())
     && SDL_RenderDebugText(render, jeu.point.x, jeu.point.y - 30, infoPV.c_str())
