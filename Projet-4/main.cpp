@@ -80,13 +80,15 @@ int main(int, char**)
         {
             screen = Victory;
         }
-        if (screen == GameOver)
+        else if (screen == GameOver)
         {
-            std::cout << "GAMEOVER!!!";
+            dessinerDefaite(rendu, asset);
+            SDL_Delay(5000);
         }
         else if (screen == Victory)
         {
-            std::cout << "VICTORY!!!";
+            dessinerVictoire(rendu, asset);
+            SDL_Delay(5000);
         }
     }
 
