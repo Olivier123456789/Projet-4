@@ -14,7 +14,6 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
     SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
     SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
-
     SDL_RenderTexture(render, texture[1], nullptr, &f.border1_);
 	SDL_RenderTexture(render, texture[1], nullptr, &parallax.border1_);
     SDL_RenderTexture(render, texture[1], nullptr, &f.border2_);
