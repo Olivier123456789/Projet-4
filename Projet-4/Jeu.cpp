@@ -6,7 +6,12 @@ bool Jeu::seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
         a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score, int num, const bool* touches, float longueur, float dx, bool& enCours)
+bool Jeu::collision(int a, int b)
+{
+	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
+}
+
+void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours)
 {
     const auto cooldown = std::chrono::seconds(2);
     auto last_used = Clock::now() - cooldown;
@@ -39,9 +44,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
                 Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
                 bullet.push_back(balle);
                 bullet[0].hasHit = false;
-				std::cout << enemy[1].type << std::endl;
                 canshoot = false;
-                //lectureFichier();
             }
             else
             {
@@ -98,7 +101,7 @@ void Jeu::enemyShoot(bool& enCours, int hauteur)
         }
         if (seRecouvrent(enemyBullet[i].balle, player.player) && enemyBullet[i].hasHit == false)
         {
-            player.HP -= 1;
+            player.HP -= enemy[i].attack;
             enemyBullet[i].hasHit = true;
             if (player.HP <= 0)
             {
@@ -117,13 +120,21 @@ void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse)
 		{
 			enemy[i].enemy.y -= 0.2f * vitesse * dt;
 		}
-		if (enemy[i].isAlive && enemy[i].type == Type2)
+		if (enemy[i].isAlive && enemy[i].type == Type2 && !enemy[i].right)
 		{
-			enemy[i].enemy.x -= 0.1f * vitesse * dt;
+			enemy[i].enemy.x -= 0.3f * vitesse * dt ;
 		}
+        if (enemy[i].isAlive && enemy[i].type == Type2 && enemy[i].right)
+        {
+            enemy[i].enemy.x += 0.3f * vitesse * dt ;
+        }
 		if (enemy[i].isAlive && enemy[i].type == Type2 && enemy[i].enemy.x <= 0)
 		{
-            dt = -dt;
+			enemy[i].right = true;
+		}
+		else if (enemy[i].isAlive && enemy[i].type == Type2 && enemy[i].enemy.x >= largeur - enemy[i].enemy.w)
+		{
+			enemy[i].right = false;
 		}
 	}
 }
@@ -140,24 +151,37 @@ void Jeu::lectureFichier()
         int yenemy = 0;
         int typeenemey = 0;
         std::string mot;
-        fichier >> mot;std::cout << mot << std::endl;
+        fichier >> mot;
         if (std::stoi(mot) != NAN) nummax = std::stoi(mot);
         std::cout << nummax;
         while (fichier >> mot && num < nummax) {
             if (mot == "type") {
-                fichier >> typeenemey;
+                fichier >> mot;
+				typeenemey = std::stoi(mot) - 1;
                 std::cout << "Type de l'ennemi lu depuis le fichier : " << typeenemey << std::endl;
             }
             if (mot == "x"){
 				fichier >> xenemy;
 				std::cout << "Position x du carre lue depuis le fichier : " << xenemy << std::endl;
 			}
-			if (mot == "y") {
-				fichier >> yenemy;				
+            if (mot == "y") {
+                fichier >> yenemy;
                 std::cout << "Position y du carre lue depuis le fichier : " << yenemy << std::endl;
-				enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f, static_cast<TypeEnemy>(typeenemey) });
+                enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f });
+				enemy[num].type = static_cast<TypeEnemy>(typeenemey);
+				if (enemy[num].type == Type1) {
+					enemy[num].HP = 1;
+				}
+				else if (enemy[num].type == Type2) {
+					enemy[num].HP = 2;
+				}
+				else if (enemy[num].type == Type3) {
+					enemy[num].HP = 12;
+					enemy[num].attack = 2;
+				}
 				xenemy = 0;
                 yenemy = 0;
+                typeenemey = 0;
                 num += 1;
 			}
         }
