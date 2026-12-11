@@ -11,7 +11,7 @@ bool Jeu::collision(int a, int b)
 	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
 }
 
-void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen)
+void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,int numenemy, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen)
 {
     const auto cooldown = std::chrono::seconds(2);
     auto last_used = Clock::now() - cooldown;
@@ -68,14 +68,14 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, c
 			}
         }
 	}
-	if (dx < 0.0f) {
-        player.player.x = player.player.x + player.player.w;
-        player.player.w = -(player.player.w);
-	}
-	else if (dx > 0.0f) {
-        player.player.x = player.player.x + player.player.w;
-        player.player.w = -(player.player.w);
-	}
+	//if (dx < 0.0f) {
+ //       player.player.x = player.player.x + player.player.w;
+ //       player.player.w = -(player.player.w);
+	//}
+	//else if (dx > 0.0f) {
+ //       player.player.x = player.player.x + player.player.w;
+ //       player.player.w = -(player.player.w);
+	//}
 	enemyShoot(enCours, hauteur,screen);
 	enemyMovement(dt, largeur, hauteur, vitesse, enCours);
     if (longueur > 0.0f) {
@@ -112,7 +112,14 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, c
                 }
                 if (player.kills == enemy.size())
                 {
-                    screen = Victory;
+                    //screen = Victory;
+                    player.victories += 1;
+                    num = 0;
+                    numenemy = 0;
+                    bullet.clear();
+                    enemyBullet.clear();
+                    enemy.clear();
+                    player.kills = 0;
                     enCours = false;
                 }
                 else if (bullet[j].balle.y + bullet[j].balle.h >= 900 && num == 0)
@@ -203,9 +210,9 @@ void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool&
 	}
 }
 
-void Jeu::lectureFichier()
+void Jeu::lectureFichier(std::string file)
 {
-	std::string fileName = "assets/Vague1.txt";
+	std::string fileName = file;
 	std::ifstream fichier(fileName);
 	if (fichier.is_open())
 	{
