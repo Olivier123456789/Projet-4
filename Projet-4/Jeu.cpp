@@ -208,7 +208,7 @@ void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool&
 			{
 				enemy[i].enemy.y -= 0.1f * vitesse * dt;
 			}
-            else
+            else if (enemy[i].type == Type3 && enemy[i].phase2)
             {
                 enemy[i].enemy.y -= 0.2f * vitesse * dt;
             }

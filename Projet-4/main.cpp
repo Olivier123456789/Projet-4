@@ -68,7 +68,8 @@ int main(int, char**)
 
             if (!enCours) break;
 
-            if (!dessiner(rendu, jeu, asset, parallax, texture)) {
+            if (!dessiner(rendu, jeu, asset, parallax, texture, screen))
+            {
                 SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
                 enCours = false;
                 break;
