@@ -11,16 +11,35 @@ bool Jeu::collision(int a, int b)
 	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
 }
 
-void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours)
+void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen)
 {
     const auto cooldown = std::chrono::seconds(2);
     auto last_used = Clock::now() - cooldown;
 	int maxBullet = 3;
     SDL_Event e;
 	while (SDL_PollEvent(&e)) {
-        if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) {
-                   enCours = false;
-                }
+        if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) 
+        {
+            enCours = false;
+        }
+        if (touches[SDL_SCANCODE_E])
+        {
+			screen = Pause;
+			while (screen == Pause)
+			{
+				while (SDL_PollEvent(&e)) {
+					if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+					{
+						enCours = false;
+						screen = Game;
+					}
+					if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
+					{
+						screen = Game;
+					}
+				}
+			}
+        }
         if (touches[SDL_SCANCODE_UP])
         {
             player.player.y = 35.0f;
@@ -161,6 +180,10 @@ void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool&
             {
                 enemy[i].right = false;
             }
+			if (enemy[i].type == Type3)
+			{
+				enemy[i].enemy.y -= 0.1f * vitesse * dt;
+			}
         }
 	}
 }

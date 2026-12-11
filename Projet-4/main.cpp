@@ -30,7 +30,7 @@ int main(int, char**)
     chargerImages(rendu, texture);
 
     Jeu jeu;
-
+	TypeScreen screen = Game;
     int num = 0;
 	int numenemy = 0;
     constexpr float vitesse = 240.0f; // pixels par seconde
@@ -52,7 +52,7 @@ int main(int, char**)
         float dy = 0.0f;
         const float longueur = std::sqrt(dx * dx);
         
-		jeu.gameplay(dt, largeur, hauteur, vitesse, num, touches, longueur, dx, enCours);
+		jeu.gameplay(dt, largeur, hauteur, vitesse, num, touches, longueur, dx, enCours, screen);
 
         if (!enCours) break;
 
