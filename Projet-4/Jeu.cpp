@@ -6,10 +6,16 @@ bool Jeu::seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
         a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score, int num, const bool* touches, float longueur, float dx, bool& enCours)
+bool Jeu::collision(int a, int b)
+{
+	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
+}
+
+void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours)
 {
     const auto cooldown = std::chrono::seconds(2);
     auto last_used = Clock::now() - cooldown;
+	int maxBullet = 3;
     SDL_Event e;
 	while (SDL_PollEvent(&e)) {
         if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) {
@@ -25,48 +31,64 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int& score
         }
         if (touches[SDL_SCANCODE_SPACE] && !e.key.repeat && canshoot)
         {
-            int bulletCount = 0;
-            for (int i = 0; i < bullet.size(); ++i)
-            {
-                //if (bulletCount == 0 && (bullet[i].balle.y > hauteur || bullet[i].hasHit))
-                //{
-                //	bullet[i].balle = { carre.x, carre.y, 5.0f, 5.0f };
-       //             bulletCount += 1;
-                //}
-            }
-            if (bulletCount == 0)
-            {
-                Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
-                bullet.push_back(balle);
-                bullet[0].hasHit = false;
-				std::cout << enemy[1].type << std::endl;
-                canshoot = false;
-                //lectureFichier();
-            }
-            else
-            {
-                return;
-            }
+			int bulletCount = 0;
+			if (bullet.size() < maxBullet) {
+				Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
+				bullet.push_back(balle);
+				bullet[bullet.size() - 1].hasHit = false;
+			}
+			for (int i = 0; i < bullet.size(); ++i)
+			{
+				if (bullet[i].hasHit && bulletCount == 0)
+				{
+					bullet[i].balle.x = player.player.x;
+					bullet[i].balle.y = player.player.y;
+                    bulletCount = +1;
+					bullet[i].hasHit = false;
+				}
+			}
         }
 	}
 	enemyShoot(enCours, hauteur);
-	enemyMovement(dt, largeur, hauteur, vitesse);
+	enemyMovement(dt, largeur, hauteur, vitesse, enCours);
     if (longueur > 0.0f) {
         player.player.x += dx / longueur * vitesse * dt;
     }
-    player.player.x = std::clamp(player.player.x, 0.0f, largeur - player.player.w);
+    player.player.x = std::clamp(player.player.x, 25.0f, largeur - player.player.w - 25.0f);
     player.player.y = std::clamp(player.player.y, 0.0f, hauteur - player.player.h);
-    if (!canshoot)
-    {
-        canshoot = true;
-    }
 	for (int i = 0; i < bullet.size(); ++i)
 	{
 		if (bullet[i].hasHit == false)
 		{
 			bullet[i].balle.y += 7;
 		}
+		if (bullet[i].balle.y >= hauteur)
+		{
+			bullet[i].hasHit = true;
+		}
 	}
+    for (int i = 0; i < enemy.size(); ++i) {
+        for (int j = 0; j < bullet.size(); ++j)
+        {
+            if (bullet.size() > 0 && bullet[j].hasHit == false)
+            {
+                if (seRecouvrent(bullet[j].balle, enemy[i].enemy) && num == 0 && enemy[i].isAlive)
+                {
+                    bullet[j].hasHit = true;
+                    enemy[i].HP -= 1;
+                    if (enemy[i].HP <= 0)
+                    {
+                        enemy[i].isAlive = false;
+                        player.score += 100;
+                    }
+                }
+                else if (bullet[j].balle.y + bullet[j].balle.h >= 900 && num == 0)
+                {
+                    bullet[j].hasHit = true;
+                }
+            }
+        }
+    }
 }
 
 void Jeu::enemyShoot(bool& enCours, int hauteur)
@@ -98,7 +120,7 @@ void Jeu::enemyShoot(bool& enCours, int hauteur)
         }
         if (seRecouvrent(enemyBullet[i].balle, player.player) && enemyBullet[i].hasHit == false)
         {
-            player.HP -= 1;
+            player.HP -= enemy[i].attack;
             enemyBullet[i].hasHit = true;
             if (player.HP <= 0)
             {
@@ -109,22 +131,37 @@ void Jeu::enemyShoot(bool& enCours, int hauteur)
     }
 }
 
-void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse)
+void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours)
 {
 	for (int i = 0; i < enemy.size(); ++i)
 	{
-		if (enemy[i].isAlive && enemy[i].type == Type1)
-		{
-			enemy[i].enemy.y -= 0.2f * vitesse * dt;
-		}
-		if (enemy[i].isAlive && enemy[i].type == Type2)
-		{
-			enemy[i].enemy.x -= 0.1f * vitesse * dt;
-		}
-		if (enemy[i].isAlive && enemy[i].type == Type2 && enemy[i].enemy.x <= 0)
-		{
-            dt = -dt;
-		}
+        if (enemy[i].isAlive)
+        {
+            if (enemy[i].enemy.y <= 0 || seRecouvrent(enemy[i].enemy, player.player))
+            {
+                enCours = false;
+            }
+            if (enemy[i].type == Type1)
+            {
+                enemy[i].enemy.y -= 0.2f * vitesse * dt;
+            }
+            if (enemy[i].type == Type2 && !enemy[i].right)
+            {
+                enemy[i].enemy.x -= 0.3f * vitesse * dt;
+            }
+            if (enemy[i].type == Type2 && enemy[i].right)
+            {
+                enemy[i].enemy.x += 0.3f * vitesse * dt;
+            }
+            if (enemy[i].type == Type2 && enemy[i].enemy.x <= 25)
+            {
+                enemy[i].right = true;
+            }
+            else if (enemy[i].type == Type2 && enemy[i].enemy.x >= largeur - enemy[i].enemy.w - 25)
+            {
+                enemy[i].right = false;
+            }
+        }
 	}
 }
 
@@ -140,24 +177,51 @@ void Jeu::lectureFichier()
         int yenemy = 0;
         int typeenemey = 0;
         std::string mot;
-        fichier >> mot;std::cout << mot << std::endl;
+        fichier >> mot;
         if (std::stoi(mot) != NAN) nummax = std::stoi(mot);
         std::cout << nummax;
         while (fichier >> mot && num < nummax) {
             if (mot == "type") {
-                fichier >> typeenemey;
+                fichier >> mot;
+				typeenemey = std::stoi(mot) - 1;
                 std::cout << "Type de l'ennemi lu depuis le fichier : " << typeenemey << std::endl;
             }
             if (mot == "x"){
 				fichier >> xenemy;
 				std::cout << "Position x du carre lue depuis le fichier : " << xenemy << std::endl;
 			}
-			if (mot == "y") {
-				fichier >> yenemy;				
+            if (mot == "y") {
+                fichier >> yenemy;
                 std::cout << "Position y du carre lue depuis le fichier : " << yenemy << std::endl;
-				enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f, static_cast<TypeEnemy>(typeenemey) });
+                enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f });
+				enemy[num].type = static_cast<TypeEnemy>(typeenemey);
+				if (enemy[num].type == Type1) {
+					enemy[num].HP = 1;
+				}
+				else if (enemy[num].type == Type2) {
+					enemy[num].HP = 2;
+				}
+				else if (enemy[num].type == Type3) {
+					enemy[num].HP = 12;
+					enemy[num].attack = 2;
+					enemy[num].enemy.w = 50.0f;
+					enemy[num].enemy.h = 100.0f;
+				}
+                if (enemy[num].enemy.x < 25.0f) {
+                    enemy[num].enemy.x = 25.0f;
+                }
+                else if (enemy[num].enemy.x > 700.0f - enemy[num].enemy.w - 25.0f) {
+                    enemy[num].enemy.x = 700.0f - enemy[num].enemy.w - 25.0f;
+                }
+				if (enemy[num].enemy.y < 500.0f) {
+					enemy[num].enemy.y = 900.0f - enemy[num].enemy.h; 
+				}
+				else if (enemy[num].enemy.y > 900.0f - enemy[num].enemy.h) {
+					enemy[num].enemy.y = 900.0f - enemy[num].enemy.h;
+				}
 				xenemy = 0;
                 yenemy = 0;
+                typeenemey = 0;
                 num += 1;
 			}
         }

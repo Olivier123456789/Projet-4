@@ -33,7 +33,6 @@ int main(int, char**)
 
     int num = 0;
 	int numenemy = 0;
-    int score = 0;
     constexpr float vitesse = 240.0f; // pixels par seconde
     Uint64 precedent = SDL_GetTicksNS();
     jeu.lectureFichier();
@@ -42,7 +41,7 @@ int main(int, char**)
     bool enCours = true;
     while (enCours) {
 
-        const std::string infoScore = "SCORE : " + std::to_string(score);
+        const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
 
         const Uint64 maintenant = SDL_GetTicksNS();
         const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
@@ -53,7 +52,7 @@ int main(int, char**)
         float dy = 0.0f;
         const float longueur = std::sqrt(dx * dx);
         
-		jeu.gameplay(dt, largeur, hauteur, vitesse, score, num, touches, longueur, dx, enCours);
+		jeu.gameplay(dt, largeur, hauteur, vitesse, num, touches, longueur, dx, enCours);
 
         if (!enCours) break;
 

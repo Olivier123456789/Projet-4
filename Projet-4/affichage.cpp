@@ -7,7 +7,6 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
     
     int num = 0;
     int numenemy = 0;
-    int score = 0;
 
     SDL_RenderTexture(render, texture[0], nullptr, &f.fond_);
 	SDL_RenderTexture(render, texture[0], nullptr, &parallax.fond_);
@@ -29,24 +28,10 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
             if (jeu.bullet.size() > 0 && jeu.bullet[j].hasHit == false)
             {
                 SDL_RenderTexture(render, texture[2], nullptr, new SDL_FRect (jeu.bullet[j].balle.x, jeu.bullet[j].balle.y, jeu.bullet[j].balle.h, jeu.bullet[j].balle.w));
-                if (jeu.seRecouvrent(jeu.bullet[j].balle, jeu.enemy[i].enemy) && num == 0 && jeu.enemy[i].isAlive)
-                {
-                    jeu.bullet[j].hasHit = true;
-					jeu.enemy[i].HP -= 1;
-					if (jeu.enemy[i].HP <= 0)
-					{
-						jeu.enemy[i].isAlive = false;
-						score += 100;
-					}
-                }
-                else if (jeu.bullet[j].balle.y + jeu.bullet[j].balle.h >= 900 && num == 0)
-                {
-                    jeu.bullet[j].hasHit = true;
-                }
             }
         }
     }
-    const std::string infoScore = "SCORE : " + std::to_string(score);
+    const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
     const std::string infoPV = "PV  x " + std::to_string(jeu.player.HP);
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
     return SDL_RenderDebugText(render, jeu.point.x, jeu.point.y, infoScore.c_str())
