@@ -1,0 +1,6 @@
+5
+Enemie 1 type 1 x 20.0f y 800.0f
+Enemie 2 type 2 x 200.0f y 800.0f
+Enemie 3 type 3 x 600.0f y 800.0f
+Enemie 4 type 2 x 400.0f y 800.0f
+Enemie 5 type 1 x 300.0f y 800.0f

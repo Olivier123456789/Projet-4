@@ -30,8 +30,10 @@ enum TypeScreen
 struct Player
 {
 	SDL_FRect player = { 0, 0, 0, 0 };
-	int HP = 3;
+	int HP = 10;
+	int kills = 0;
 	int score = 0;
+	int  victories = 0;
 	bool isAlive = true;
 	bool isHit = false;
 };
@@ -67,10 +69,10 @@ public:
 	std::vector<Enemy> enemy{};
 	std::vector<Bullet> bullet{};
 	std::vector<EnemyBullet> enemyBullet{};
-	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen);
-	void enemyShoot(bool& enCours, int hauteur);
+	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, int numeney, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen);
+	void enemyShoot(bool& enCours, int hauteur, TypeScreen& screen);
 	void enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours);
-	void lectureFichier();
+	void lectureFichier(std::string file);
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
 	bool collision(int a, int b);
 	bool canshoot = true;
