@@ -8,6 +8,8 @@ struct assets
 	SDL_FRect fond_{ 0,0,700,900 };
 	SDL_FRect border1_{ -675,0,700,900 };
 	SDL_FRect border2_{ 675,0,700,900 };
+	SDL_FRect lives_{ 20,760,75,30 };
+	SDL_FRect pause{ 0,0,700,900 };
 };
 
 struct Parallaxe
@@ -17,7 +19,7 @@ struct Parallaxe
 	SDL_FRect border2_{ 675,900,700,900 };
 };
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture);
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen);
 
 SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom);
 
