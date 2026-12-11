@@ -68,8 +68,7 @@ int main(int, char**)
 
             if (!enCours) break;
 
-            if (!dessiner(rendu, jeu, asset, parallax, texture, screen))
-            {
+            if (!dessiner(rendu, jeu, asset, parallax, texture, screen)) {
                 SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
                 enCours = false;
                 break;
@@ -84,7 +83,6 @@ int main(int, char**)
         if (screen == GameOver)
         {
             std::cout << "GAMEOVER!!!";
-            break;
         }
         else if (screen == Victory)
         {
