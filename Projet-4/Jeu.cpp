@@ -20,6 +20,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
 	while (SDL_PollEvent(&e)) {
         if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) 
         {
+            screen = GameOver;
             enCours = false;
         }
         if (touches[SDL_SCANCODE_E])
@@ -31,7 +32,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
 					if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
 					{
 						enCours = false;
-						screen = Game;
+						screen = GameOver;
 					}
 					if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
 					{
@@ -77,7 +78,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
  //       player.player.w = -(player.player.w);
 	//}
 	enemyShoot(enCours, hauteur,screen);
-	enemyMovement(dt, largeur, hauteur, vitesse, enCours);
+	enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen);
     if (longueur > 0.0f) {
         player.player.x += dx / longueur * vitesse * dt;
     }
@@ -172,7 +173,7 @@ void Jeu::enemyShoot(bool& enCours, int hauteur, TypeScreen& screen)
     }
 }
 
-void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours)
+void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours, TypeScreen& screen)
 {
 	for (int i = 0; i < enemy.size(); ++i)
 	{
@@ -180,6 +181,7 @@ void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool&
         {
             if (enemy[i].enemy.y <= 0 || seRecouvrent(enemy[i].enemy, player.player))
             {
+                screen = GameOver;
                 enCours = false;
             }
             if (enemy[i].type == Type1)
@@ -202,10 +204,19 @@ void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool&
             {
                 enemy[i].right = false;
             }
-			if (enemy[i].type == Type3)
+			if (enemy[i].type == Type3 && !enemy[i].phase2)
 			{
 				enemy[i].enemy.y -= 0.1f * vitesse * dt;
 			}
+            else if (enemy[i].type == Type3 && enemy[i].phase2)
+            {
+                enemy[i].enemy.y -= 0.2f * vitesse * dt;
+            }
+            if (enemy[i].type == Type3 && enemy[i].HP <= 5)
+            {
+                enemy[i].attack = 5;
+                enemy[i].phase2 = true;
+            }
         }
 	}
 }

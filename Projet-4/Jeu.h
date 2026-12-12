@@ -45,6 +45,7 @@ struct Enemy
 	int attack = 1;
 	TypeEnemy type;
 	bool isAlive = true;
+	bool phase2 = false;
 	bool right = false;
 };
 
@@ -71,7 +72,7 @@ public:
 	std::vector<EnemyBullet> enemyBullet{};
 	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, int numeney, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen);
 	void enemyShoot(bool& enCours, int hauteur, TypeScreen& screen);
-	void enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours);
+	void enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours, TypeScreen& screen);
 	void lectureFichier(std::string file);
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
 	bool collision(int a, int b);
