@@ -1,4 +1,6 @@
 #pragma once
+#include "Player.h"
+#include "Enemy.h"
 #include "Jeu.h"
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>

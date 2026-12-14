@@ -6,69 +6,69 @@ bool Jeu::seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
         a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-bool Jeu::collision(int a, int b, std::vector<Enemy&> enemy)
-{
-	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
-}
+//bool Jeu::collision(int a, int b, std::vector<Enemy&> enemy)
+//{
+//	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
+//}
 
-void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,int numenemy, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen, EnemyBullet& enemybullet)
+void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,int numenemy, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen)
 {
     const auto cooldown = std::chrono::seconds(2);
     auto last_used = Clock::now() - cooldown;
-	int maxBullet = 3;
-    SDL_Event e;
-	while (SDL_PollEvent(&e)) {
-        if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) 
-        {
-            screen = GameOver;
-            enCours = false;
-        }
-        if (touches[SDL_SCANCODE_E])
-        {
-			screen = Pause;
-			while (screen == Pause)
-			{
-				while (SDL_PollEvent(&e)) {
-					if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
-					{
-						enCours = false;
-						screen = GameOver;
-					}
-					if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
-					{
-						screen = Game;
-					}
-				}
-			}
-        }
-        if (touches[SDL_SCANCODE_UP])
-        {
-            player.player.y = 35.0f;
-        }
-        if (touches[SDL_SCANCODE_DOWN])
-        {
-            player.player.y = 105.0f;
-        }
-        if (touches[SDL_SCANCODE_SPACE] && !e.key.repeat && canshoot)
-        {
-			int bulletCount = 0;
-			if (bullet.size() < maxBullet) {
-				Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
-				bullet.push_back(balle);
-				bullet[bullet.size() - 1].hasHit = false;
-			}
-			for (int i = 0; i < bullet.size(); ++i)
-			{
-				if (bullet[i].hasHit && bulletCount == 0)
-				{
-					bullet[i].balle.x = player.player.x;
-					bullet[i].balle.y = player.player.y;
-                    bulletCount = +1;
-					bullet[i].hasHit = false;
-				}
-			}
-        }
-	}
+	//int maxBullet = 3;
+ //   SDL_Event e;
+	//while (SDL_PollEvent(&e)) {
+ //       if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) 
+ //       {
+ //           screen = GameOver;
+ //           enCours = false;
+ //       }
+ //       if (touches[SDL_SCANCODE_E])
+ //       {
+	//		screen = Pause;
+	//		while (screen == Pause)
+	//		{
+	//			while (SDL_PollEvent(&e)) {
+	//				if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+	//				{
+	//					enCours = false;
+	//					screen = GameOver;
+	//				}
+	//				if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
+	//				{
+	//					screen = Game;
+	//				}
+	//			}
+	//		}
+ //       }
+ //       if (touches[SDL_SCANCODE_UP])
+ //       {
+ //           player.player.y = 35.0f;
+ //       }
+ //       if (touches[SDL_SCANCODE_DOWN])
+ //       {
+ //           player.player.y = 105.0f;
+ //       }
+ //       if (touches[SDL_SCANCODE_SPACE] && !e.key.repeat && canshoot)
+ //       {
+	//		int bulletCount = 0;
+	//		if (bullet.size() < maxBullet) {
+	//			Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
+	//			bullet.push_back(balle);
+	//			bullet[bullet.size() - 1].hasHit = false;
+	//		}
+	//		for (int i = 0; i < bullet.size(); ++i)
+	//		{
+	//			if (bullet[i].hasHit && bulletCount == 0)
+	//			{
+	//				bullet[i].balle.x = player.player.x;
+	//				bullet[i].balle.y = player.player.y;
+ //                   bulletCount = +1;
+	//				bullet[i].hasHit = false;
+	//			}
+	//		}
+ //       }
+	//}
 	//if (dx < 0.0f) {
  //       player.player.x = player.player.x + player.player.w;
  //       player.player.w = -(player.player.w);
@@ -76,56 +76,56 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
 	//else if (dx > 0.0f) {
  //       player.player.x = player.player.x + player.player.w;
  //       player.player.w = -(player.player.w);
-	//}
-	enemyShoot(enCours, hauteur,screen);
-	enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen);
+    player.playerMovement(touches, enCours, screen);
+	enemy.enemyShoot(enCours, hauteur, player, screen);
+	enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);
     if (longueur > 0.0f) {
         player.player.x += dx / longueur * vitesse * dt;
     }
     player.player.x = std::clamp(player.player.x, 25.0f, largeur - player.player.w - 25.0f);
     player.player.y = std::clamp(player.player.y, 0.0f, hauteur - player.player.h);
-	for (int i = 0; i < bullet.size(); ++i)
+	for (int i = 0; i < player.bullets.size(); ++i)
 	{
-		if (bullet[i].hasHit == false)
+		if (player.bullets[i].hasHit == false)
 		{
-			bullet[i].balle.y += 7;
+			player.bullets[i].balle.y += 7;
 		}
-		if (bullet[i].balle.y >= hauteur)
+		if (player.bullets[i].balle.y >= hauteur)
 		{
-			bullet[i].hasHit = true;
+			player.bullets[i].hasHit = true;
 		}
 	}
-    for (int i = 0; i < enemy.size(); ++i) {
-        for (int j = 0; j < bullet.size(); ++j)
+    for (int i = 0; i < enemy.enemies.size(); ++i) {
+        for (int j = 0; j < player.bullets.size(); ++j)
         {
-            if (bullet.size() > 0 && bullet[j].hasHit == false)
+            if (enemy.bullets.size() > 0 && player.bullets[j].hasHit == false)
             {
-                if (seRecouvrent(bullet[j].balle, enemy[i].enemy) && num == 0 && enemy[i].isAlive)
+                if (seRecouvrent(player.bullets[j].balle, enemy.enemies[i].enemy) && num == 0 && enemy.enemies[i].isAlive)
                 {
-                    bullet[j].hasHit = true;
-                    enemy[i].HP -= 1;
-                    if (enemy[i].HP <= 0)
+					player.bullets[j].hasHit = true;
+					enemy.enemies[i].HP -= 1;
+                    if (enemy.enemies[i].HP <= 0)
                     {
-                        enemy[i].isAlive = false;
+						enemy.enemies[i].isAlive = false;
                         player.kills += 1;
                         player.score += 100;
                     }
                 }
-                if (player.kills == enemy.size())
+                if (player.kills == enemy.enemies.size())
                 {
                     //screen = Victory;
                     player.victories += 1;
                     num = 0;
                     numenemy = 0;
-                    bullet.clear();
-                    enemybullet.clear();
-                    enemy.clear();
+					enemy.bullets.clear();
+					player.bullets.clear();
+					enemy.enemies.clear();
                     player.kills = 0;
                     enCours = false;
                 }
-                else if (bullet[j].balle.y + bullet[j].balle.h >= 900 && num == 0)
+                else if (player.bullets[j].balle.y + player.bullets[j].balle.h >= 900 && num == 0)
                 {
-                    bullet[j].hasHit = true;
+                    player.bullets[j].hasHit = true;
                 }
             }
         }
@@ -221,7 +221,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
 //	}
 //}
 
-void Jeu::lectureFichier(std::string file, std::vector<Enemy&> enemy)
+void Jeu::lectureFichier(std::string file)
 {
 	std::string fileName = file;
 	std::ifstream fichier(fileName);
@@ -248,32 +248,33 @@ void Jeu::lectureFichier(std::string file, std::vector<Enemy&> enemy)
 			}
             if (mot == "y") {
                 fichier >> yenemy;
-                std::cout << "Position y du carre lue depuis le fichier : " << yenemy << std::endl;
-                enemy.push_back({ static_cast<float>(xenemy), static_cast<float>(yenemy), 25.0f, 50.0f });
-				enemy[num].type = static_cast<TypeEnemy>(typeenemey);
-				if (enemy[num].type == Type1) {
-					enemy[num].HP = 1;
+				std::cout << "Position y du carre lue depuis le fichier : " << yenemy << std::endl;
+				Enemy test({ (float)xenemy, (float)yenemy, 25.0f, 50.0f });
+				enemy.enemies.push_back(test);
+				enemy.enemies[num].type = static_cast<TypeEnemy>(typeenemey);
+				if (enemy.enemies[num].type == Type1) {
+					enemy.enemies[num].HP = 1;
 				}
-				else if (enemy[num].type == Type2) {
-					enemy[num].HP = 2;
+				else if (enemy.enemies[num].type == Type2) {
+					enemy.enemies[num].HP = 2;
 				}
-				else if (enemy[num].type == Type3) {
-					enemy[num].HP = 12;
-					enemy[num].attack = 2;
-					enemy[num].enemy.w = 50.0f;
-					enemy[num].enemy.h = 100.0f;
+				else if (enemy.enemies[num].type == Type3) {
+					enemy.enemies[num].HP = 12;
+					enemy.enemies[num].attack = 2;
+					enemy.enemies[num].enemy.w = 50.0f;
+					enemy.enemies[num].enemy.h = 100.0f;
 				}
-                if (enemy[num].enemy.x < 25.0f) {
-                    enemy[num].enemy.x = 25.0f;
+                if (enemy.enemies[num].enemy.x < 25.0f) {
+					enemy.enemies[num].enemy.x = 25.0f;
                 }
-                else if (enemy[num].enemy.x > 700.0f - enemy[num].enemy.w - 25.0f) {
-                    enemy[num].enemy.x = 700.0f - enemy[num].enemy.w - 25.0f;
+                else if (enemy.enemies[num].enemy.x > 700.0f - enemy.enemies[num].enemy.w - 25.0f) {
+					enemy.enemies[num].enemy.x = 700.0f - enemy.enemies[num].enemy.w - 25.0f;
                 }
-				if (enemy[num].enemy.y < 500.0f) {
-					enemy[num].enemy.y = 900.0f - enemy[num].enemy.h; 
+				if (enemy.enemies[num].enemy.y < 500.0f) {
+					enemy.enemies[num].enemy.y = 900.0f - enemy.enemies[num].enemy.h;
 				}
-				else if (enemy[num].enemy.y > 900.0f - enemy[num].enemy.h) {
-					enemy[num].enemy.y = 900.0f - enemy[num].enemy.h;
+				else if (enemy.enemies[num].enemy.y > 900.0f - enemy.enemies[num].enemy.h) {
+					enemy.enemies[num].enemy.y = 900.0f - enemy.enemies[num].enemy.h;
 				}
 				xenemy = 0;
                 yenemy = 0;

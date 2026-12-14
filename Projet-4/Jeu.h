@@ -43,18 +43,20 @@ using Clock = std::chrono::steady_clock;
 //	bool hasHit = false;
 //};
 
-class Jeu : public Enemy , public Player
+class Jeu 
 {
 public:
-	Player player{ 337.5f, 105.0f, 25.0f, 50.0f };
+	Enemy enemy;
+	Player player;
 	SDL_FRect point{ 70.5f, 800.0f, 75.0f, 30.0f };
 	std::vector<SDL_FRect> platformes{ {0.0f,85.0f, 900.0f, 2.0f}, {0.0f,155.0f, 900.0f, 2.0f} };
-	std::vector<Enemy> enemy{};
-	std::vector<Bullet> bullet{};
-	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, int numeney, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen);
-	void lectureFichier(std::string file, std::vector<Enemy&> enemy);
+	//std::vector<Enemy> enemy{};
+	//std::vector<Bullet> bullet{};
+	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, int numenemy, const bool* touches, 
+		float longueur, float dx, bool& enCours, TypeScreen& screen);
+	void lectureFichier(std::string file);
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
-	bool collision(int a, int b, std::vector<Enemy&> enemy);
+	//bool collision(int a, int b, std::vector<Enemy&> enemy);
 	bool canshoot = true;
 };
 

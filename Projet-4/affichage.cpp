@@ -18,16 +18,16 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
         SDL_RenderTexture(render, texture[1], nullptr, &parallax.border1_);
         SDL_RenderTexture(render, texture[1], nullptr, &f.border2_);
         SDL_RenderTexture(render, texture[1], nullptr, &parallax.border2_);
-        for (int i = 0; i < jeu.enemy.size(); ++i) {
-            if (jeu.enemy[i].isAlive) {
-                SDL_RenderFillRect(render, &jeu.enemy[i].enemy);
-                SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemyBullet[i].balle.x, jeu.enemyBullet[i].balle.y, jeu.enemyBullet[i].balle.h, jeu.enemyBullet[i].balle.w));
+        for (int i = 0; i < jeu.enemy.enemies.size(); ++i) {
+            if (jeu.enemy.enemies[i].isAlive) {
+                SDL_RenderFillRect(render, &jeu.enemy.enemies[i].enemy);
+                SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemy.bullets[i].balle.x, jeu.enemy.bullets[i].balle.y, jeu.enemy.bullets[i].balle.h, jeu.enemy.bullets[i].balle.w));
             }
-            for (int j = 0; j < jeu.bullet.size(); ++j)
+            for (int j = 0; j < jeu.player.bullets.size(); ++j)
             {
-                if (jeu.bullet.size() > 0 && jeu.bullet[j].hasHit == false)
+                if (jeu.player.bullets.size() > 0 && jeu.player.bullets[j].hasHit == false)
                 {
-                    SDL_RenderTexture(render, texture[2], nullptr, new SDL_FRect(jeu.bullet[j].balle.x, jeu.bullet[j].balle.y, jeu.bullet[j].balle.h, jeu.bullet[j].balle.w));
+                    SDL_RenderTexture(render, texture[2], nullptr, new SDL_FRect(jeu.player.bullets[j].balle.x, jeu.player.bullets[j].balle.y, jeu.player.bullets[j].balle.h, jeu.player.bullets[j].balle.w));
                 }
             }
         }
