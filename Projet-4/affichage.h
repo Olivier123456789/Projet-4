@@ -1,4 +1,6 @@
 #pragma once
+#include "Player.h"
+#include "Enemy.h"
 #include "Jeu.h"
 #include "assets.h"
 #include "parallaxe.h"
