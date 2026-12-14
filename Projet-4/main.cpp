@@ -76,20 +76,6 @@ int main(int, char**)
             parallaxe(rendu, asset, parallax, vitesse, dt);
             SDL_Delay(16);
         }
-        if (jeu.player.victories == vagues)
-        {
-            screen = Victory;
-        }
-        else if (screen == GameOver)
-        {
-            dessinerDefaite(rendu, asset);
-            SDL_Delay(5000);
-        }
-        else if (screen == Victory)
-        {
-            dessinerVictoire(rendu, asset);
-            SDL_Delay(5000);
-        }
     }
 
     SDL_DestroyRenderer(rendu);
