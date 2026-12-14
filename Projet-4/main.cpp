@@ -33,7 +33,7 @@ int main(int, char**)
 	TypeScreen screen = Game;
     int num = 0;
 	int numenemy = 0;
-    int vagues = 2;
+    int vagues = 3;
     
     constexpr float vitesse = 240.0f; // pixels par seconde
     Uint64 precedent = SDL_GetTicksNS();
@@ -42,12 +42,17 @@ int main(int, char**)
     {
         if (i == 0)
         {
-            std::string file = "assets/Vague1.txt";
+            std::string file = "assets/Niveau1/Vague1.txt";
             jeu.lectureFichier(file);
         }
-        else
+        else if (i == 1)
         {
-            std::string file = "assets/Vague2.txt";
+            std::string file = "assets/Niveau1/Vague2.txt";
+            jeu.lectureFichier(file);
+        }
+        else if (i == 2)
+        {
+            std::string file = "assets/Niveau1/Vague3.txt";
             jeu.lectureFichier(file);
         }
         bool enCours = true;
