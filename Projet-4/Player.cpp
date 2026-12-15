@@ -49,11 +49,11 @@ void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& scre
 	}
 }
 
-void Player::playerShoot(int hauteur, bool& enCours, Enemy& enemy)
+void Player::playerShoot(int hauteur, bool& enCours, Enemy& enemy, TypeScreen& screen)
 {
 	for (int i = 0; i < bullets.size(); ++i)
 	{
-		if (bullets[i].hasHit == false)
+		if (bullets[i].hasHit == false && screen != Pause)
 		{
 			bullets[i].balle.y += 7;
 		}
