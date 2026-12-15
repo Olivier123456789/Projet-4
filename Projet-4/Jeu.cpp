@@ -14,14 +14,14 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
     player.playerMovement(touches, enCours, screen);
 	enemy.enemyShoot(enCours, hauteur, player, screen);
 	enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);
-    if (longueur > 0.0f) {
+    if (longueur > 0.0f && screen != Pause) {
         player.player.x += dx / longueur * vitesse * dt;
     }
     player.player.x = std::clamp(player.player.x, 25.0f, largeur - player.player.w - 25.0f);
     player.player.y = std::clamp(player.player.y, 0.0f, hauteur - player.player.h);
 	for (int i = 0; i < player.bullets.size(); ++i)
 	{
-		if (player.bullets[i].hasHit == false)
+		if (player.bullets[i].hasHit == false && screen != Pause)
 		{
 			player.bullets[i].balle.y += 7;
 		}

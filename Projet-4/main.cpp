@@ -90,13 +90,18 @@ int main(int, char**)
                     enCours = false;
                     break;
                 }
-                parallaxe(rendu, asset, parallax, vitesse, dt);
+                parallaxe(rendu, asset, parallax, vitesse, dt, screen);
                 SDL_Delay(16);
+                
             }
         }
     }
         
-    
+    if (screen == Victory)
+    {
+        dessinerVictoire(rendu, asset);
+        SDL_Delay(4000);
+    }
     
 
     SDL_DestroyRenderer(rendu);
