@@ -35,7 +35,7 @@ public:
 	bool isHit = false;
 	bool canshoot = true;
 	void playerMovement(const bool* touches, bool& enCours, TypeScreen& screen);
-	void playerShoot(int hauteur, bool& enCours, Enemy& enemy);
+	void playerShoot(int hauteur, bool& enCours, Enemy& enemy, TypeScreen& screen);
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
 };
 
