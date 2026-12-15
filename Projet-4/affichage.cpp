@@ -27,6 +27,10 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
             && SDL_RenderDebugText(render, jeu.point.x, jeu.point.y - 30, infoPV.c_str())
             && SDL_RenderPresent(render);
     }
+    if (screen == Pause)
+    {
+        dessinerPause(render, f);
+    }
     if (screen == GameOver)
     {
         dessinerDefaite(render, f);
@@ -56,6 +60,16 @@ void dessinerDefaite(SDL_Renderer* render, assets& f)
     SDL_RenderFillRect(render, &f.gameOver_);
     SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
     SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "GAME OVER");
+    SDL_RenderPresent(render);
+}
+
+void dessinerPause(SDL_Renderer* render, assets& f)
+{
+    SDL_BLENDMODE_BLEND;
+    SDL_SetRenderDrawColor(render, 0, 0, 0, 100);
+    SDL_RenderFillRect(render, &f.pause);
+    SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
+    SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "PAUSE");
     SDL_RenderPresent(render);
 }
 
