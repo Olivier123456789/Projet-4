@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "Enemy.h"
 
 void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& screen)
 {
@@ -13,20 +14,20 @@ void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& scre
 		if (touches[SDL_SCANCODE_E])
 		{
 			screen = Pause;
-			while (screen == Pause)
-			{
-				while (SDL_PollEvent(&e)) {
-					if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
-					{
-						enCours = false;
-						screen = GameOver;
-					}
-					if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
-					{
-						screen = Game;
-					}
-				}
-			}
+			//while (screen == Pause)
+			//{
+			//	while (SDL_PollEvent(&e)) {
+			//		if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+			//		{
+			//			enCours = false;
+			//			screen = GameOver;
+			//		}
+			//		if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
+			//		{
+			//			screen = Game;
+			//		}
+			//	}
+			//}
 		}
 		if (touches[SDL_SCANCODE_UP])
 		{
@@ -52,6 +53,58 @@ void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& scre
 					bullets[i].balle.y = player.y;
 					bulletCount = +1;
 					bullets[i].hasHit = false;
+				}
+			}
+		}
+	}
+}
+
+void Player::playerShoot(int hauteur, int num, int numenemy, bool& enCours, Enemy& enemy)
+{
+	for (int i = 0; i < bullets.size(); ++i)
+	{
+		if (bullets[i].hasHit == false)
+		{
+			bullets[i].balle.y += 7;
+		}
+		if (bullets[i].balle.y >= hauteur)
+		{
+			bullets[i].hasHit = true;
+		}
+	}
+	for (int i = 0; i < enemy.enemies.size(); ++i) {
+		for (int j = 0; j < bullets.size(); ++j)
+		{
+			if (enemy.bullets.size() > 0 && bullets[j].hasHit == false)
+			{
+				if (seRecouvrent(bullets[j].balle, enemy.enemies[i].enemy) && num == 0 && enemy.enemies[i].isAlive)
+				{
+					if (enemy.enemies[i].type != Boss || enemy.enemies[i].type == Boss && kills == enemy.enemies.size() - 1)
+					{
+						bullets[j].hasHit = true;
+						enemy.enemies[i].HP -= attack;
+						if (enemy.enemies[i].HP <= 0)
+						{
+							enemy.enemies[i].isAlive = false;
+							kills += 1;
+							score += 100;
+						}
+					}
+				}
+				if (kills == enemy.enemies.size())
+				{
+					victories += 1;
+					num = 0;
+					numenemy = 0;
+					enemy.bullets.clear();
+					bullets.clear();
+					enemy.enemies.clear();
+					kills = 0;
+					enCours = false;
+				}
+				else if (bullets[j].balle.y + bullets[j].balle.h >= 900 && num == 0)
+				{
+					bullets[j].hasHit = true;
 				}
 			}
 		}

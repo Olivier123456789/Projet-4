@@ -62,7 +62,7 @@ void dessinerDefaite(SDL_Renderer* render, assets& f)
 bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen)
 {
     for (int i = 0; i < jeu.enemy.enemies.size(); ++i) {
-        if (jeu.enemy.enemies[i].isAlive) {
+        if (jeu.enemy.enemies[i].isAlive && jeu.enemy.enemies[i].type != Boss || jeu.enemy.enemies[i].isAlive && jeu.enemy.enemies[i].type == Boss && jeu.player.kills == jeu.enemy.enemies.size()-1) {
             SDL_RenderFillRect(render, &jeu.enemy.enemies[i].enemy);
             SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemy.bullets[i].balle.x, jeu.enemy.bullets[i].balle.y, jeu.enemy.bullets[i].balle.h, jeu.enemy.bullets[i].balle.w));
         }
