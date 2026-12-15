@@ -6,76 +6,11 @@ bool Jeu::seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
         a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-//bool Jeu::collision(int a, int b, std::vector<Enemy&> enemy)
-//{
-//	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
-//}
-
 void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,int numenemy, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen)
 {
     const auto cooldown = std::chrono::seconds(2);
     auto last_used = Clock::now() - cooldown;
-	//int maxBullet = 3;
- //   SDL_Event e;
-	//while (SDL_PollEvent(&e)) {
- //       if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) 
- //       {
- //           screen = GameOver;
- //           enCours = false;
- //       }
- //       if (touches[SDL_SCANCODE_E])
- //       {
-	//		screen = Pause;
-	//		while (screen == Pause)
-	//		{
-	//			while (SDL_PollEvent(&e)) {
-	//				if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
-	//				{
-	//					enCours = false;
-	//					screen = GameOver;
-	//				}
-	//				if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
-	//				{
-	//					screen = Game;
-	//				}
-	//			}
-	//		}
- //       }
- //       if (touches[SDL_SCANCODE_UP])
- //       {
- //           player.player.y = 35.0f;
- //       }
- //       if (touches[SDL_SCANCODE_DOWN])
- //       {
- //           player.player.y = 105.0f;
- //       }
- //       if (touches[SDL_SCANCODE_SPACE] && !e.key.repeat && canshoot)
- //       {
-	//		int bulletCount = 0;
-	//		if (bullet.size() < maxBullet) {
-	//			Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
-	//			bullet.push_back(balle);
-	//			bullet[bullet.size() - 1].hasHit = false;
-	//		}
-	//		for (int i = 0; i < bullet.size(); ++i)
-	//		{
-	//			if (bullet[i].hasHit && bulletCount == 0)
-	//			{
-	//				bullet[i].balle.x = player.player.x;
-	//				bullet[i].balle.y = player.player.y;
- //                   bulletCount = +1;
-	//				bullet[i].hasHit = false;
-	//			}
-	//		}
- //       }
-	//}
-	//if (dx < 0.0f) {
- //       player.player.x = player.player.x + player.player.w;
- //       player.player.w = -(player.player.w);
-	//}
-	//else if (dx > 0.0f) {
- //       player.player.x = player.player.x + player.player.w;
- //       player.player.w = -(player.player.w);
+
     player.playerMovement(touches, enCours, screen);
 	enemy.enemyShoot(enCours, hauteur, player, screen);
 	enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);
@@ -131,95 +66,6 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
         }
     }
 }
-
-//void Jeu::enemyShoot(bool& enCours, int hauteur, TypeScreen& screen)
-//{
-//    for (int i = 0; i < enemy.size(); ++i)
-//    {
-//        if (enemyBullet.size() < enemy.size())
-//        {
-//            EnemyBullet balle({ enemy[i].enemy.x, enemy[i].enemy.y, 32.0f, 32.0f }, false);
-//            enemyBullet.push_back(balle);
-//        }
-//        if (enemyBullet[i].balle.y <= 0 && enemy[i].isAlive || seRecouvrent(enemyBullet[i].balle, player.player) && enemy[i].isAlive)
-//        {
-//            enemyBullet[i].hasHit = true;
-//        }
-//        if (enemyBullet[i].hasHit == true && enemy[i].isAlive)
-//        {
-//            enemyBullet[i].balle.x = enemy[i].enemy.x;
-//            enemyBullet[i].balle.y = enemy[i].enemy.y;
-//            enemyBullet[i].hasHit = false;
-//        }
-//        else if (enemy[i].isAlive)
-//        {
-//            enemyBullet[i].balle.y -= 7;
-//        }
-//        else if (!enemy[i].isAlive)
-//        {
-//            enemyBullet[i].balle = { 0, 0, 0, 0 };
-//        }
-//        if (seRecouvrent(enemyBullet[i].balle, player.player) && enemyBullet[i].hasHit == false)
-//        {
-//            player.HP -= enemy[i].attack;
-//            enemyBullet[i].hasHit = true;
-//            if (player.HP <= 0)
-//            {
-//                player.isAlive = false;
-//                screen = GameOver;
-//                enCours = false;
-//            }
-//        }
-//    }
-//}
-
-//void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours, TypeScreen& screen)
-//{
-//	for (int i = 0; i < enemy.size(); ++i)
-//	{
-//        if (enemy[i].isAlive)
-//        {
-//            if (enemy[i].enemy.y <= 0 || seRecouvrent(enemy[i].enemy, player.player))
-//            {
-//                screen = GameOver;
-//                enCours = false;
-//            }
-//            if (enemy[i].type == Type1)
-//            {
-//                enemy[i].enemy.y -= 0.2f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type2 && !enemy[i].right)
-//            {
-//                enemy[i].enemy.x -= 0.3f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type2 && enemy[i].right)
-//            {
-//                enemy[i].enemy.x += 0.3f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type2 && enemy[i].enemy.x <= 25)
-//            {
-//                enemy[i].right = true;
-//            }
-//            else if (enemy[i].type == Type2 && enemy[i].enemy.x >= largeur - enemy[i].enemy.w - 25)
-//            {
-//                enemy[i].right = false;
-//            }
-//			if (enemy[i].type == Type3 && !enemy[i].phase2)
-//			{
-//				enemy[i].enemy.y -= 0.1f * vitesse * dt;
-//			}
-//            else if (enemy[i].type == Type3 && enemy[i].phase2)
-//            {
-//                enemy[i].enemy.y -= 0.2f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type3 && enemy[i].HP <= 5)
-//            {
-//                enemy[i].attack = 5;
-//                enemy[i].phase2 = true;
-//            }
-//        }
-//	}
-//}
 
 void Jeu::lectureFichier(std::string file)
 {

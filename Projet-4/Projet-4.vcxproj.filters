@@ -28,6 +28,8 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
     <ClCompile Include="parallaxe.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
@@ -49,6 +51,8 @@
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="Types.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
     <ClInclude Include="parallaxe.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>

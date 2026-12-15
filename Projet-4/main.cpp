@@ -45,12 +45,12 @@ int main(int, char**)
             std::string file = "assets/Niveau1/Vague1.txt";
             jeu.lectureFichier(file);
         }
-        else if (i == 1)
+        else if (i == 1 && screen != GameOver)
         {
             std::string file = "assets/Niveau1/Vague2.txt";
             jeu.lectureFichier(file);
         }
-        else if (i == 2)
+        else if (i == 2 && screen != GameOver)
         {
             std::string file = "assets/Niveau1/Vague3.txt";
             jeu.lectureFichier(file);
