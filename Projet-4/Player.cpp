@@ -11,9 +11,13 @@ void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& scre
 			screen = GameOver;
 			enCours = false;
 		}
-		if (touches[SDL_SCANCODE_E])
+		if (screen == Game && touches[SDL_SCANCODE_E])
 		{
 			screen = Pause;
+		}
+		else if (screen == Pause && touches[SDL_SCANCODE_E])
+		{
+			screen = Game;
 		}
 		if (touches[SDL_SCANCODE_UP])
 		{

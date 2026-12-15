@@ -14,18 +14,18 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
         {
             if (enemies[i].type != Boss || enemies[i].type == Boss && player.kills == enemies.size() - 1)
             {
-                if (bullets[i].balle.y <= 0 || seRecouvrent(bullets[i].balle, player.player))
-                {
-                    bullets[i].hasHit = true;
-                }
-                if (bullets[i].hasHit == true && enemies[i].isAlive)
-                {
-                    bullets[i].balle.x = enemies[i].enemy.x;
-                    bullets[i].balle.y = enemies[i].enemy.y;
-                    bullets[i].hasHit = false;
-                }
+                bullets[i].hasHit = true;
+            }
+            if (bullets[i].hasHit == true && enemies[i].isAlive)
+            {
+                bullets[i].balle.x = enemies[i].enemy.x;
+                bullets[i].balle.y = enemies[i].enemy.y;
+                bullets[i].hasHit = false;
+            }
+            if (screen != Pause)
+            {
                 bullets[i].balle.y -= 7;
-            }          
+            }
         }
         else if (!enemies[i].isAlive || enemies[i].type == Boss && player.kills < enemies.size() - 1)
         {
@@ -56,15 +56,15 @@ void Enemy::enemyMovement(float dt, int largeur, int hauteur, float vitesse, boo
                 screen = GameOver;
                 enCours = false;
             }
-            if (enemies[i].type == Type1)
+            if (enemies[i].type == Type1 && screen != Pause)
             {
                 enemies[i].enemy.y -= 0.2f * vitesse * dt;
             }
-            if (enemies[i].type == Type2 && !enemies[i].right)
+            if (enemies[i].type == Type2 && !enemies[i].right && screen != Pause)
             {
                 enemies[i].enemy.x -= 0.3f * vitesse * dt;
             }
-            if (enemies[i].type == Type2 && enemies[i].right)
+            if (enemies[i].type == Type2 && enemies[i].right && screen != Pause)
             {
                 enemies[i].enemy.x += 0.3f * vitesse * dt;
             }
@@ -76,15 +76,15 @@ void Enemy::enemyMovement(float dt, int largeur, int hauteur, float vitesse, boo
             {
                 enemies[i].right = false;
             }
-            if (enemies[i].type == Type3)
+            if (enemies[i].type == Type3 && screen != Pause)
             {
                 enemies[i].enemy.y -= 0.1f * vitesse * dt;
             }
-            if (enemies[i].type == Boss && !enemies[i].phase2 && player.kills == enemies.size() - 1)
+            if (enemies[i].type == Boss && !enemies[i].phase2 && screen != Pause)
             {
                 enemies[i].enemy.y -= 0.1f * vitesse * dt;
             }
-            else if (enemies[i].type == Boss && enemies[i].phase2 && player.kills == enemies.size() - 1)
+            else if (enemies[i].type == Boss && enemies[i].phase2 && screen != Pause)
             {
                 enemies[i].enemy.y -= 0.3f * vitesse * dt;
             }

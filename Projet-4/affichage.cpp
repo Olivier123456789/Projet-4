@@ -4,10 +4,11 @@
 
 bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, float dx)
 {
+    std::cout << screen << std::endl;
     const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
     const std::string infoPV = " x " + std::to_string(jeu.player.HP);
-   
-    if (screen == Game || screen == Pause)
+
+    if (screen == Game)
     {
         SDL_RenderTexture(render, texture[0], nullptr, &f.fond_);
         SDL_RenderTexture(render, texture[0], nullptr, &parallax.fond_);
@@ -27,15 +28,14 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
             && SDL_RenderDebugText(render, jeu.point.x, jeu.point.y - 30, infoPV.c_str())
             && SDL_RenderPresent(render);
     }
+    if (screen == Pause)
+    {
+        SDL_SetRenderDrawColor(render, 0, 0, 0, 10);
+        dessinerPause(render, f);
+    }
     if (screen == GameOver)
     {
         dessinerDefaite(render, f);
-        SDL_Delay(2000);
-    }
-    if (screen == Victory)
-    {
-        dessinerVictoire(render, f);
-        SDL_Delay(2000);
     }
 }
 
@@ -47,16 +47,29 @@ void dessinerVictoire(SDL_Renderer* render, assets& f)
     SDL_SetRenderDrawColor(render, 0, 255, 0, 255);
     SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "VICTOIRE !");
     SDL_RenderPresent(render);
+
 }
 
 void dessinerDefaite(SDL_Renderer* render, assets& f)
 {
-    SDL_RenderClear(render);
-    SDL_SetRenderDrawColor(render, 30, 0, 75, 255);
+    SDL_SetRenderDrawBlendMode(render, SDL_BLENDMODE_BLEND);
+    SDL_SetRenderDrawColor(render, 71, 17, 8, 25);
     SDL_RenderFillRect(render, &f.gameOver_);
     SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
     SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "GAME OVER");
     SDL_RenderPresent(render);
+}
+
+void dessinerPause(SDL_Renderer* render, assets& f)
+{
+    SDL_SetRenderDrawBlendMode(render, SDL_BLENDMODE_BLEND);
+    SDL_SetRenderDrawColor(render, 0, 0, 0, 100);
+    SDL_RenderFillRect(render, &f.pause);
+    SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
+    SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "PAUSE");
+    SDL_RenderDebugText(render, f.texteGameover.x - 100, f.texteGameover.y + 30, "E : Reprendre la partie              Echap : Quitter le jeu");
+    SDL_RenderPresent(render);
+
 }
 
 bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen)

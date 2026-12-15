@@ -14,6 +14,7 @@ bool dessinerBullet(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parall
 
 void dessinerVictoire(SDL_Renderer* render, assets& f);
 void dessinerDefaite(SDL_Renderer* render, assets& f);
+void dessinerPause(SDL_Renderer* render, assets& f);
 
 
 bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen);
