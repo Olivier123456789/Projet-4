@@ -6,76 +6,11 @@ bool Jeu::seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
         a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-//bool Jeu::collision(int a, int b, std::vector<Enemy&> enemy)
-//{
-//	return seRecouvrent(enemy[a].enemy, enemy[b].enemy);
-//}
-
 void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,int numenemy, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen)
 {
     const auto cooldown = std::chrono::seconds(2);
     auto last_used = Clock::now() - cooldown;
-	//int maxBullet = 3;
- //   SDL_Event e;
-	//while (SDL_PollEvent(&e)) {
- //       if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE)) 
- //       {
- //           screen = GameOver;
- //           enCours = false;
- //       }
- //       if (touches[SDL_SCANCODE_E])
- //       {
-	//		screen = Pause;
-	//		while (screen == Pause)
-	//		{
-	//			while (SDL_PollEvent(&e)) {
-	//				if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
-	//				{
-	//					enCours = false;
-	//					screen = GameOver;
-	//				}
-	//				if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
-	//				{
-	//					screen = Game;
-	//				}
-	//			}
-	//		}
- //       }
- //       if (touches[SDL_SCANCODE_UP])
- //       {
- //           player.player.y = 35.0f;
- //       }
- //       if (touches[SDL_SCANCODE_DOWN])
- //       {
- //           player.player.y = 105.0f;
- //       }
- //       if (touches[SDL_SCANCODE_SPACE] && !e.key.repeat && canshoot)
- //       {
-	//		int bulletCount = 0;
-	//		if (bullet.size() < maxBullet) {
-	//			Bullet balle({ player.player.x, player.player.y, 32.0f, 32.0f }, false);
-	//			bullet.push_back(balle);
-	//			bullet[bullet.size() - 1].hasHit = false;
-	//		}
-	//		for (int i = 0; i < bullet.size(); ++i)
-	//		{
-	//			if (bullet[i].hasHit && bulletCount == 0)
-	//			{
-	//				bullet[i].balle.x = player.player.x;
-	//				bullet[i].balle.y = player.player.y;
- //                   bulletCount = +1;
-	//				bullet[i].hasHit = false;
-	//			}
-	//		}
- //       }
-	//}
-	//if (dx < 0.0f) {
- //       player.player.x = player.player.x + player.player.w;
- //       player.player.w = -(player.player.w);
-	//}
-	//else if (dx > 0.0f) {
- //       player.player.x = player.player.x + player.player.w;
- //       player.player.w = -(player.player.w);
+
     player.playerMovement(touches, enCours, screen);
 	enemy.enemyShoot(enCours, hauteur, player, screen);
 	enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);

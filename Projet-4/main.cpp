@@ -46,11 +46,11 @@ int main(int, char**)
         {
             dossier = "assets/Niveau1/";
         }
-        if (j == 1 && screen != GameOver)
+        else if (i == 1 && screen != GameOver)
         {
             dossier = "assets/Niveau2/";
         }
-        for (int i = 0; i < vagues; ++i)
+        else if (i == 2 && screen != GameOver)
         {
             if (i == 0 && screen != GameOver)
             {
@@ -85,26 +85,13 @@ int main(int, char**)
 
                 if (!enCours) break;
 
-                if (!dessiner(rendu, jeu, asset, parallax, texture, screen)) {
-                    SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
-                    enCours = false;
-                    break;
-                }
-                parallaxe(rendu, asset, parallax, vitesse, dt);
-                SDL_Delay(16);
-            } 
-        }
-        if (jeu.player.victories == vagues * niveaux)
-        {
-            screen = Victory;
-        }
-        if (screen == GameOver)
-        {
-            std::cout << "GAMEOVER!!!";
-        }
-        else if (screen == Victory)
-        {
-            std::cout << "VICTORY!!!";
+            if (!dessiner(rendu, jeu, asset, parallax, texture, screen, dx)) {
+                SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
+                enCours = false;
+                break;
+            }
+            parallaxe(rendu, asset, parallax, vitesse, dt);
+            SDL_Delay(16);
         }
     }
         
