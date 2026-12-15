@@ -2,7 +2,7 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, float dx)
 {
     const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
     const std::string infoPV = " x " + std::to_string(jeu.player.HP);
@@ -13,7 +13,7 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
         SDL_RenderTexture(render, texture[0], nullptr, &parallax.fond_);
         SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
         SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
-        SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
+        if (!dessinerJoueur(render, jeu, f, texture, dx)) return false;
         SDL_RenderTexture(render, texture[1], nullptr, &f.border1_);
         SDL_RenderTexture(render, texture[1], nullptr, &parallax.border1_);
         SDL_RenderTexture(render, texture[1], nullptr, &f.border2_);
@@ -82,6 +82,17 @@ bool dessinerBullet(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parall
     return true;
 }
 
-
+bool dessinerJoueur(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture, float dx)
+{
+    SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
+    if (dx > 0)
+    {
+        return SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
+    }
+    if (dx < 0)
+    {
+        return SDL_RenderTextureRotated(render,texture[4],nullptr,&jeu.player.player, 0.0, nullptr,SDL_FLIP_HORIZONTAL);
+    }
+}
 
  
