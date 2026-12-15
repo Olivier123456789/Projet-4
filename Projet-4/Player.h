@@ -17,13 +17,17 @@ struct Bullet
 	bool hasHit = false;
 };
 
+class Enemy;
+
 class Player
 {
 public:
 	SDL_FRect player = { 337.5f, 105.0f, 25.0f, 50.0f };
 	std::vector<Bullet> bullets;
-	int HP = 1;
-	int attack = 20;
+	float dx;
+	float dy;
+	int HP = 10;
+	int attack = 4;
 	int kills = 0;
 	int score = 0;
 	int  victories = 0;
@@ -31,6 +35,7 @@ public:
 	bool isHit = false;
 	bool canshoot = true;
 	void playerMovement(const bool* touches, bool& enCours, TypeScreen& screen);
+	void playerShoot(int hauteur, bool& enCours, Enemy& enemy);
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
 };
 

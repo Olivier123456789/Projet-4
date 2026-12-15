@@ -12,7 +12,7 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
         }
         if (enemies[i].isAlive)
         {
-            if (bullets[i].balle.y <= 0 || seRecouvrent(bullets[i].balle,player.player))
+            if (enemies[i].type != Boss || enemies[i].type == Boss && player.kills == enemies.size() - 1)
             {
                 bullets[i].hasHit = true;
             }
@@ -27,7 +27,7 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
                 bullets[i].balle.y -= 7;
             }
         }
-        else if (!enemies[i].isAlive)
+        else if (!enemies[i].isAlive || enemies[i].type == Boss && player.kills < enemies.size() - 1)
         {
             bullets[i].balle = { 0, 0, 0, 0 };
         }
@@ -86,11 +86,11 @@ void Enemy::enemyMovement(float dt, int largeur, int hauteur, float vitesse, boo
             }
             else if (enemies[i].type == Boss && enemies[i].phase2 && screen != Pause)
             {
-                enemies[i].enemy.y -= 0.2f * vitesse * dt;
+                enemies[i].enemy.y -= 0.3f * vitesse * dt;
             }
-            if (enemies[i].type == Boss && enemies[i].HP <= 5)
+            if (enemies[i].type == Boss && enemies[i].HP <= 10)
             {
-                enemies[i].attack = 1;
+                enemies[i].attack = 5;
                 enemies[i].phase2 = true;
             }
         }

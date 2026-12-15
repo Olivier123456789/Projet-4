@@ -31,42 +31,19 @@ int main(int, char**)
 
     Jeu jeu;
 	TypeScreen screen = Game;
-    int num = 0;
     std::string dossier;
-	int numenemy = 0;
     int vagues = 3;
     int niveaux = 2;
     
-    constexpr float vitesse = 240.0f; // pixels par seconde
+    constexpr float vitesse = 240.0f; 
     Uint64 precedent = SDL_GetTicksNS();
-    
+
     for (int j = 0; j < niveaux; ++j)
     {
-        if (j == 0 && screen != GameOver)
-        {
-            dossier = "assets/Niveau1/";
-        }
-        else if (j == 1 && screen != GameOver)
-        {
-            dossier = "assets/Niveau2/";
-        }
+        jeu.loadLevel(j, dossier, screen);
         for (int i = 0; i < vagues; ++i)
         {
-            if (i == 0 && screen != GameOver)
-            {
-                std::string file = dossier + "Vague1.txt";
-                jeu.lectureFichier(file);
-            }
-            else if (i == 1 && screen != GameOver)
-            {
-                std::string file = dossier + "Vague2.txt";
-                jeu.lectureFichier(file);
-            }
-            else if (i == 2 && screen != GameOver)
-            {
-                std::string file = dossier + "Vague3.txt";
-                jeu.lectureFichier(file);
-            }
+            jeu.loadWave(i, dossier, screen);
             bool enCours = true;
             while (enCours) {
 
@@ -76,16 +53,11 @@ int main(int, char**)
                 const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
                 precedent = maintenant;
 
-                const bool* touches = SDL_GetKeyboardState(nullptr);
-                float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-                float dy = 0.0f;
-                const float longueur = std::sqrt(dx * dx);
-
-                jeu.gameplay(dt, largeur, hauteur, vitesse, num, numenemy, touches, longueur, dx, enCours, screen);
+                jeu.gameplay(dt, largeur, hauteur, vitesse, enCours, screen);
 
                 if (!enCours) break;
 
-                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, dx)) {
+                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, jeu.player.dx)) {
                     SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
                     enCours = false;
                     break;
