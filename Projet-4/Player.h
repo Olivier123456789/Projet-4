@@ -23,6 +23,7 @@ public:
 	SDL_FRect player = { 337.5f, 105.0f, 25.0f, 50.0f };
 	std::vector<Bullet> bullets;
 	int HP = 10;
+	int attack = 20;
 	int kills = 0;
 	int score = 0;
 	int  victories = 0;

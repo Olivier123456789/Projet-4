@@ -4,7 +4,8 @@ enum TypeEnemy
 {
 	Type1,
 	Type2,
-	Type3
+	Type3,
+	Boss
 };
 
 enum TypeScreen

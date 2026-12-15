@@ -38,7 +38,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
                 if (seRecouvrent(player.bullets[j].balle, enemy.enemies[i].enemy) && num == 0 && enemy.enemies[i].isAlive)
                 {
 					player.bullets[j].hasHit = true;
-					enemy.enemies[i].HP -= 1;
+					enemy.enemies[i].HP -= player.attack;
                     if (enemy.enemies[i].HP <= 0)
                     {
 						enemy.enemies[i].isAlive = false;
@@ -48,7 +48,6 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
                 }
                 if (player.kills == enemy.enemies.size())
                 {
-                    //screen = Victory;
                     player.victories += 1;
                     num = 0;
                     numenemy = 0;
@@ -105,10 +104,10 @@ void Jeu::lectureFichier(std::string file)
 					enemy.enemies[num].HP = 2;
 				}
 				else if (enemy.enemies[num].type == Type3) {
-					enemy.enemies[num].HP = 12;
+					enemy.enemies[num].HP = 6;
 					enemy.enemies[num].attack = 2;
-					enemy.enemies[num].enemy.w = 50.0f;
-					enemy.enemies[num].enemy.h = 100.0f;
+					enemy.enemies[num].enemy.w = 35.0f;
+					enemy.enemies[num].enemy.h = 75.0f;
 				}
                 if (enemy.enemies[num].enemy.x < 25.0f) {
 					enemy.enemies[num].enemy.x = 25.0f;
