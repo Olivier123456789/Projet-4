@@ -179,6 +179,16 @@ copy /Y "C:\Dev\SDL3-3.4.20\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"</Command>
     <ClInclude Include="Jeu.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Types.h" />
+    <ClCompile Include="assets.cpp" />
+    <ClCompile Include="Jeu.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="parallaxe.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="affichage.h" />
+    <ClInclude Include="assets.h" />
+    <ClInclude Include="Jeu.h" />
+    <ClInclude Include="parallaxe.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
