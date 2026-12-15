@@ -103,7 +103,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
                 if (seRecouvrent(player.bullets[j].balle, enemy.enemies[i].enemy) && num == 0 && enemy.enemies[i].isAlive)
                 {
 					player.bullets[j].hasHit = true;
-					enemy.enemies[i].HP -= 1;
+					enemy.enemies[i].HP -= player.attack;
                     if (enemy.enemies[i].HP <= 0)
                     {
 						enemy.enemies[i].isAlive = false;
@@ -113,7 +113,6 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
                 }
                 if (player.kills == enemy.enemies.size())
                 {
-                    //screen = Victory;
                     player.victories += 1;
                     num = 0;
                     numenemy = 0;
@@ -131,95 +130,6 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,in
         }
     }
 }
-
-//void Jeu::enemyShoot(bool& enCours, int hauteur, TypeScreen& screen)
-//{
-//    for (int i = 0; i < enemy.size(); ++i)
-//    {
-//        if (enemyBullet.size() < enemy.size())
-//        {
-//            EnemyBullet balle({ enemy[i].enemy.x, enemy[i].enemy.y, 32.0f, 32.0f }, false);
-//            enemyBullet.push_back(balle);
-//        }
-//        if (enemyBullet[i].balle.y <= 0 && enemy[i].isAlive || seRecouvrent(enemyBullet[i].balle, player.player) && enemy[i].isAlive)
-//        {
-//            enemyBullet[i].hasHit = true;
-//        }
-//        if (enemyBullet[i].hasHit == true && enemy[i].isAlive)
-//        {
-//            enemyBullet[i].balle.x = enemy[i].enemy.x;
-//            enemyBullet[i].balle.y = enemy[i].enemy.y;
-//            enemyBullet[i].hasHit = false;
-//        }
-//        else if (enemy[i].isAlive)
-//        {
-//            enemyBullet[i].balle.y -= 7;
-//        }
-//        else if (!enemy[i].isAlive)
-//        {
-//            enemyBullet[i].balle = { 0, 0, 0, 0 };
-//        }
-//        if (seRecouvrent(enemyBullet[i].balle, player.player) && enemyBullet[i].hasHit == false)
-//        {
-//            player.HP -= enemy[i].attack;
-//            enemyBullet[i].hasHit = true;
-//            if (player.HP <= 0)
-//            {
-//                player.isAlive = false;
-//                screen = GameOver;
-//                enCours = false;
-//            }
-//        }
-//    }
-//}
-
-//void Jeu::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours, TypeScreen& screen)
-//{
-//	for (int i = 0; i < enemy.size(); ++i)
-//	{
-//        if (enemy[i].isAlive)
-//        {
-//            if (enemy[i].enemy.y <= 0 || seRecouvrent(enemy[i].enemy, player.player))
-//            {
-//                screen = GameOver;
-//                enCours = false;
-//            }
-//            if (enemy[i].type == Type1)
-//            {
-//                enemy[i].enemy.y -= 0.2f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type2 && !enemy[i].right)
-//            {
-//                enemy[i].enemy.x -= 0.3f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type2 && enemy[i].right)
-//            {
-//                enemy[i].enemy.x += 0.3f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type2 && enemy[i].enemy.x <= 25)
-//            {
-//                enemy[i].right = true;
-//            }
-//            else if (enemy[i].type == Type2 && enemy[i].enemy.x >= largeur - enemy[i].enemy.w - 25)
-//            {
-//                enemy[i].right = false;
-//            }
-//			if (enemy[i].type == Type3 && !enemy[i].phase2)
-//			{
-//				enemy[i].enemy.y -= 0.1f * vitesse * dt;
-//			}
-//            else if (enemy[i].type == Type3 && enemy[i].phase2)
-//            {
-//                enemy[i].enemy.y -= 0.2f * vitesse * dt;
-//            }
-//            if (enemy[i].type == Type3 && enemy[i].HP <= 5)
-//            {
-//                enemy[i].attack = 5;
-//                enemy[i].phase2 = true;
-//            }
-//        }
-//	}
-//}
 
 void Jeu::lectureFichier(std::string file)
 {
@@ -259,10 +169,10 @@ void Jeu::lectureFichier(std::string file)
 					enemy.enemies[num].HP = 2;
 				}
 				else if (enemy.enemies[num].type == Type3) {
-					enemy.enemies[num].HP = 12;
+					enemy.enemies[num].HP = 6;
 					enemy.enemies[num].attack = 2;
-					enemy.enemies[num].enemy.w = 50.0f;
-					enemy.enemies[num].enemy.h = 100.0f;
+					enemy.enemies[num].enemy.w = 35.0f;
+					enemy.enemies[num].enemy.h = 75.0f;
 				}
                 if (enemy.enemies[num].enemy.x < 25.0f) {
 					enemy.enemies[num].enemy.x = 25.0f;

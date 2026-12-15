@@ -2,7 +2,7 @@
 
 void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& screen)
 {
-	int maxbullet = 3;
+	int maxbullet = 100;
 	SDL_Event e;
 	while (SDL_PollEvent(&e)) {
 		if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))

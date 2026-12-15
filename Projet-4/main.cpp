@@ -32,56 +32,69 @@ int main(int, char**)
     Jeu jeu;
 	TypeScreen screen = Game;
     int num = 0;
+    std::string dossier;
 	int numenemy = 0;
     int vagues = 3;
+    int niveaux = 2;
     
     constexpr float vitesse = 240.0f; // pixels par seconde
     Uint64 precedent = SDL_GetTicksNS();
     
-    for (int i = 0; i < vagues; ++i)
+    for (int j = 0; j < niveaux; ++j)
     {
-        if (i == 0)
+        if (j == 0 && screen != GameOver)
         {
-            std::string file = "assets/Niveau1/Vague1.txt";
-            jeu.lectureFichier(file);
+            dossier = "assets/Niveau1/";
         }
-        else if (i == 1)
+        if (j == 1 && screen != GameOver)
         {
-            std::string file = "assets/Niveau1/Vague2.txt";
-            jeu.lectureFichier(file);
+            dossier = "assets/Niveau2/";
         }
-        else if (i == 2)
+        for (int i = 0; i < vagues; ++i)
         {
-            std::string file = "assets/Niveau1/Vague3.txt";
-            jeu.lectureFichier(file);
-        }
-        bool enCours = true;
-        while (enCours) {
-
-            const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
-
-            const Uint64 maintenant = SDL_GetTicksNS();
-            const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
-            precedent = maintenant;
-
-            const bool* touches = SDL_GetKeyboardState(nullptr);
-            float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-            float dy = 0.0f;
-            const float longueur = std::sqrt(dx * dx);
-
-            jeu.gameplay(dt, largeur, hauteur, vitesse, num, numenemy, touches, longueur, dx, enCours, screen);
-
-            if (!enCours) break;
-
-            if (!dessiner(rendu, jeu, asset, parallax, texture, screen)) {
-                SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
-                enCours = false;
-                break;
+            if (i == 0 && screen != GameOver)
+            {
+                std::string file = dossier + "Vague1.txt";
+                jeu.lectureFichier(file);
             }
-            parallaxe(rendu, asset, parallax, vitesse, dt);
-            SDL_Delay(16);
+            else if (i == 1 && screen != GameOver)
+            {
+                std::string file = dossier + "Vague2.txt";
+                jeu.lectureFichier(file);
+            }
+            else if (i == 2 && screen != GameOver)
+            {
+                std::string file = dossier + "Vague3.txt";
+                jeu.lectureFichier(file);
+            }
+            bool enCours = true;
+            while (enCours) {
+
+                const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
+
+                const Uint64 maintenant = SDL_GetTicksNS();
+                const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
+                precedent = maintenant;
+
+                const bool* touches = SDL_GetKeyboardState(nullptr);
+                float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+                float dy = 0.0f;
+                const float longueur = std::sqrt(dx * dx);
+
+                jeu.gameplay(dt, largeur, hauteur, vitesse, num, numenemy, touches, longueur, dx, enCours, screen);
+
+                if (!enCours) break;
+
+                if (!dessiner(rendu, jeu, asset, parallax, texture, screen)) {
+                    SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
+                    enCours = false;
+                    break;
+                }
+                parallaxe(rendu, asset, parallax, vitesse, dt);
+                SDL_Delay(16);
+            } 
         }
-        if (jeu.player.victories == vagues)
+        if (jeu.player.victories == vagues * niveaux)
         {
             screen = Victory;
         }
@@ -94,6 +107,9 @@ int main(int, char**)
             std::cout << "VICTORY!!!";
         }
     }
+        
+    
+    
 
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
