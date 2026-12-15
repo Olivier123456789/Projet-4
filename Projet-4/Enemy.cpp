@@ -12,19 +12,22 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
         }
         if (enemies[i].isAlive)
         {
-            if (bullets[i].balle.y <= 0 || seRecouvrent(bullets[i].balle,player.player))
+            if (enemies[i].type != Boss || enemies[i].type == Boss && player.kills == enemies.size() - 1)
             {
-                bullets[i].hasHit = true;
-            }
-            if (bullets[i].hasHit == true && enemies[i].isAlive)
-            {
-                bullets[i].balle.x = enemies[i].enemy.x;
-                bullets[i].balle.y = enemies[i].enemy.y;
-                bullets[i].hasHit = false;
-            }
-            bullets[i].balle.y -= 7;
+                if (bullets[i].balle.y <= 0 || seRecouvrent(bullets[i].balle, player.player))
+                {
+                    bullets[i].hasHit = true;
+                }
+                if (bullets[i].hasHit == true && enemies[i].isAlive)
+                {
+                    bullets[i].balle.x = enemies[i].enemy.x;
+                    bullets[i].balle.y = enemies[i].enemy.y;
+                    bullets[i].hasHit = false;
+                }
+                bullets[i].balle.y -= 7;
+            }          
         }
-        else if (!enemies[i].isAlive)
+        else if (!enemies[i].isAlive || enemies[i].type == Boss && player.kills < enemies.size() - 1)
         {
             bullets[i].balle = { 0, 0, 0, 0 };
         }

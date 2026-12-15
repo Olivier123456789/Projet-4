@@ -6,87 +6,25 @@ bool Jeu::seRecouvrent(const SDL_FRect& a, const SDL_FRect& b)
         a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse, int num,int numenemy, const bool* touches, float longueur, float dx, bool& enCours, TypeScreen& screen)
+void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse,bool& enCours, TypeScreen& screen)
 {
-    if (screen != Pause)
-    {
-        const auto cooldown = std::chrono::seconds(2);
-        auto last_used = Clock::now() - cooldown;
+    const auto cooldown = std::chrono::seconds(2);
+    auto last_used = Clock::now() - cooldown;
 
-        player.playerMovement(touches, enCours, screen);
-        enemy.enemyShoot(enCours, hauteur, player, screen);
-        enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);
-        if (longueur > 0.0f) {
-            player.player.x += dx / longueur * vitesse * dt;
-        }
-        player.player.x = std::clamp(player.player.x, 25.0f, largeur - player.player.w - 25.0f);
-        player.player.y = std::clamp(player.player.y, 0.0f, hauteur - player.player.h);
-        player.playerShoot(hauteur, num, numenemy, enCours, enemy);
-        //for (int i = 0; i < player.bullets.size(); ++i)
-        //{
-        //    if (player.bullets[i].hasHit == false)
-        //    {
-        //        player.bullets[i].balle.y += 7;
-        //    }
-        //    if (player.bullets[i].balle.y >= hauteur)
-        //    {
-        //        player.bullets[i].hasHit = true;
-        //    }
-        //}
-        //for (int i = 0; i < enemy.enemies.size(); ++i) {
-        //    for (int j = 0; j < player.bullets.size(); ++j)
-        //    {
-        //        if (enemy.bullets.size() > 0 && player.bullets[j].hasHit == false)
-        //        {
-        //            if (seRecouvrent(player.bullets[j].balle, enemy.enemies[i].enemy) && num == 0 && enemy.enemies[i].isAlive)
-        //            {
-        //                if (enemy.enemies[i].type != Boss || enemy.enemies[i].type == Boss && player.kills == enemy.enemies.size()-1)
-        //                {
-        //                    player.bullets[j].hasHit = true;
-        //                    enemy.enemies[i].HP -= player.attack;
-        //                    if (enemy.enemies[i].HP <= 0)
-        //                    {
-        //                        enemy.enemies[i].isAlive = false;
-        //                        player.kills += 1;
-        //                        player.score += 100;
-        //                    }
-        //                }
-        //            }
-        //            if (player.kills == enemy.enemies.size())
-        //            {
-        //                player.victories += 1;
-        //                num = 0;
-        //                numenemy = 0;
-        //                enemy.bullets.clear();
-        //                player.bullets.clear();
-        //                enemy.enemies.clear();
-        //                player.kills = 0;
-        //                enCours = false;
-        //            }
-        //            else if (player.bullets[j].balle.y + player.bullets[j].balle.h >= 900 && num == 0)
-        //            {
-        //                player.bullets[j].hasHit = true;
-        //            }
-        //        }
-        //    }
-        //}
+    const bool* touches = SDL_GetKeyboardState(nullptr);
+    player.dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+    player.dy = 0.0f;
+    const float longueur = std::sqrt(player.dx * player.dx);
+
+    player.playerMovement(touches, enCours, screen);
+    enemy.enemyShoot(enCours, hauteur, player, screen);
+    enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);
+    if (longueur > 0.0f) {
+        player.player.x += player.dx / longueur * vitesse * dt;
     }
-    else if (screen == Pause)
-    {
-        std::cout << "YOOOO";
-		SDL_Event e;
-		while (SDL_PollEvent(&e)) {
-			if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
-			{
-				screen = GameOver;
-				enCours = false;
-			}
-			if (touches[SDL_SCANCODE_E])
-			{
-                screen = Game;
-			}
-		}
-    }
+    player.player.x = std::clamp(player.player.x, 25.0f, largeur - player.player.w - 25.0f);
+    player.player.y = std::clamp(player.player.y, 0.0f, hauteur - player.player.h);
+    player.playerShoot(hauteur, enCours, enemy);
 }
 
 void Jeu::lectureFichier(std::string file)
@@ -163,4 +101,35 @@ void Jeu::lectureFichier(std::string file)
 	{
 		std::cout << "Impossible d'ouvrir le fichier " << fileName << std::endl;
 	}
+}
+
+void Jeu::loadLevel(int j, std::string& dossier, TypeScreen& screen)
+{
+    if (j == 0 && screen != GameOver)
+    {
+        dossier = "assets/Niveau1/";
+    }
+    else if (j == 1 && screen != GameOver)
+    {
+        dossier = "assets/Niveau2/";
+    }
+}
+
+void Jeu::loadWave(int i,std::string dossier, TypeScreen& screen)
+{
+    if (i == 0 && screen != GameOver)
+    {
+        std::string file = dossier + "Vague1.txt";
+        lectureFichier(file);
+    }
+    else if (i == 1 && screen != GameOver)
+    {
+        std::string file = dossier + "Vague2.txt";
+        lectureFichier(file);
+    }
+    else if (i == 2 && screen != GameOver)
+    {
+        std::string file = dossier + "Vague3.txt";
+        lectureFichier(file);
+    }
 }

@@ -15,34 +15,6 @@
 
 using Clock = std::chrono::steady_clock;
 
-//struct Player
-//{
-//	SDL_FRect player = { 0, 0, 0, 0 };
-//	int HP = 10;
-//	int kills = 0;
-//	int score = 0;
-//	int  victories = 0;
-//	bool isAlive = true;
-//	bool isHit = false;
-//};
-//
-//struct Enemy
-//{
-//	
-//};
-//
-//struct Bullet
-//{
-//	SDL_FRect balle = { 0, 0, 0, 0 };
-//	bool hasHit = false;
-//};
-//
-//struct EnemyBullet
-//{
-//	SDL_FRect balle = { 0, 0, 0, 0 };
-//	bool hasHit = false;
-//};
-
 class Jeu 
 {
 public:
@@ -50,13 +22,11 @@ public:
 	Player player;
 	SDL_FRect point{ 70.5f, 800.0f, 75.0f, 30.0f };
 	std::vector<SDL_FRect> platformes{ {0.0f,85.0f, 900.0f, 2.0f}, {0.0f,155.0f, 900.0f, 2.0f} };
-	//std::vector<Enemy> enemy{};
-	//std::vector<Bullet> bullet{};
-	void gameplay(float dt, int largeur, int hauteur, float vitesse, int num, int numenemy, const bool* touches, 
-		float longueur, float dx, bool& enCours, TypeScreen& screen);
+	void gameplay(float dt, int largeur, int hauteur, float vitesse, bool& enCours, TypeScreen& screen);
 	void lectureFichier(std::string file);
+	void loadLevel(int j, std::string& dossier, TypeScreen& screen);
+	void loadWave(int i, std::string dossier, TypeScreen& screen);
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
-	//bool collision(int a, int b, std::vector<Enemy&> enemy);
 	bool canshoot = true;
 };
 

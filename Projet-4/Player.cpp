@@ -14,20 +14,6 @@ void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& scre
 		if (touches[SDL_SCANCODE_E])
 		{
 			screen = Pause;
-			//while (screen == Pause)
-			//{
-			//	while (SDL_PollEvent(&e)) {
-			//		if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
-			//		{
-			//			enCours = false;
-			//			screen = GameOver;
-			//		}
-			//		if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_E)
-			//		{
-			//			screen = Game;
-			//		}
-			//	}
-			//}
 		}
 		if (touches[SDL_SCANCODE_UP])
 		{
@@ -59,7 +45,7 @@ void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& scre
 	}
 }
 
-void Player::playerShoot(int hauteur, int num, int numenemy, bool& enCours, Enemy& enemy)
+void Player::playerShoot(int hauteur, bool& enCours, Enemy& enemy)
 {
 	for (int i = 0; i < bullets.size(); ++i)
 	{
@@ -77,7 +63,7 @@ void Player::playerShoot(int hauteur, int num, int numenemy, bool& enCours, Enem
 		{
 			if (enemy.bullets.size() > 0 && bullets[j].hasHit == false)
 			{
-				if (seRecouvrent(bullets[j].balle, enemy.enemies[i].enemy) && num == 0 && enemy.enemies[i].isAlive)
+				if (seRecouvrent(bullets[j].balle, enemy.enemies[i].enemy) && enemy.enemies[i].isAlive)
 				{
 					if (enemy.enemies[i].type != Boss || enemy.enemies[i].type == Boss && kills == enemy.enemies.size() - 1)
 					{
@@ -94,15 +80,13 @@ void Player::playerShoot(int hauteur, int num, int numenemy, bool& enCours, Enem
 				if (kills == enemy.enemies.size())
 				{
 					victories += 1;
-					num = 0;
-					numenemy = 0;
 					enemy.bullets.clear();
 					bullets.clear();
 					enemy.enemies.clear();
 					kills = 0;
 					enCours = false;
 				}
-				else if (bullets[j].balle.y + bullets[j].balle.h >= 900 && num == 0)
+				else if (bullets[j].balle.y + bullets[j].balle.h >= 900 )
 				{
 					bullets[j].hasHit = true;
 				}
