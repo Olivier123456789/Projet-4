@@ -64,18 +64,16 @@ int main(int, char**)
                 }
                 parallaxe(rendu, asset, parallax, vitesse, dt, screen);
                 SDL_Delay(16);
+
                 
+            }
+            if (jeu.player.victories == vagues * niveaux)
+            {
+                dessinerVictoire(rendu, asset);
+                SDL_Delay(10000);
             }
         }
     }
-        
-    if (screen == Victory)
-    {
-        dessinerVictoire(rendu, asset);
-        SDL_Delay(4000);
-    }
-    
-
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
     SDL_Quit();

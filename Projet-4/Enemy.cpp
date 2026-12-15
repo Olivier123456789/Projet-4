@@ -39,7 +39,6 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
             {
                 player.isAlive = false;
                 screen = GameOver;
-                enCours = false;
             }
         }
     }
@@ -54,7 +53,6 @@ void Enemy::enemyMovement(float dt, int largeur, int hauteur, float vitesse, boo
             if (enemies[i].enemy.y <= 0 || seRecouvrent(enemies[i].enemy, player.player))
             {
                 screen = GameOver;
-                enCours = false;
             }
             if (enemies[i].type == Type1 && screen != Pause)
             {

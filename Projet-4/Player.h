@@ -26,7 +26,7 @@ public:
 	std::vector<Bullet> bullets;
 	float dx;
 	float dy;
-	int HP = 10;
+	int HP = 100000;
 	int attack = 4;
 	int kills = 0;
 	int score = 0;

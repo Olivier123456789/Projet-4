@@ -4,7 +4,6 @@
 
 bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, float dx)
 {
-    std::cout << screen << std::endl;
     const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
     const std::string infoPV = " x " + std::to_string(jeu.player.HP);
 
