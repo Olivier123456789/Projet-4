@@ -21,10 +21,15 @@ void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*>& texture)
     SDL_Texture* bulletEnemy = chargerImage(rendu, "pixel-fireball.png");
     SDL_Texture* player = chargerImage(rendu, "player-frame.png");
     SDL_Texture* playerlife = chargerImage(rendu, "playerLives.png");
+    SDL_Texture* enemy1 = chargerImage(rendu, "Enemy1.png");
+    SDL_Texture* enemy2 = chargerImage(rendu, "Enemy2.png");
+
     texture.push_back(fond);
     texture.push_back(Ledge);
     texture.push_back(bulletPlayer);
     texture.push_back(bulletEnemy);
     texture.push_back(player);
     texture.push_back(playerlife);
+    texture.push_back(enemy1);
+    texture.push_back(enemy2);
 }
