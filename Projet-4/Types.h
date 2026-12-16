@@ -10,6 +10,7 @@ enum TypeEnemy
 
 enum TypeScreen
 {
+	Menu,
 	Game,
 	Pause,
 	Victory,

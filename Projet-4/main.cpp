@@ -19,7 +19,7 @@ int main(int, char**)
 
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
-    if (!SDL_CreateWindowAndRenderer("Decouverte SDL", largeur, hauteur,
+    if (!SDL_CreateWindowAndRenderer("Bug Extermination", largeur, hauteur,
         0, &fenetre, &rendu)) {
         SDL_Log("Creation de la fenetre : %s", SDL_GetError());
         SDL_Quit();
@@ -30,7 +30,8 @@ int main(int, char**)
     chargerImages(rendu, texture);
 
     Jeu jeu;
-	TypeScreen screen = Game;
+    Menuplay menu{ asset.pButton,true,asset.qButton,false };
+	TypeScreen screen = Menu;
     std::string dossier;
     int vagues = 3;
     int niveaux = 2;
@@ -46,18 +47,18 @@ int main(int, char**)
             jeu.loadWave(i, dossier, screen);
             bool enCours = true;
             while (enCours) {
-
                 const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
 
                 const Uint64 maintenant = SDL_GetTicksNS();
                 const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
                 precedent = maintenant;
 
+                menuDemarrer(enCours, menu, screen);
                 jeu.gameplay(dt, largeur, hauteur, vitesse, enCours, screen);
 
                 if (!enCours) break;
 
-                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, jeu.player.dx)) {
+                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, menu, jeu.player.dx)) {
                     SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
                     enCours = false;
                     break;

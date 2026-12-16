@@ -10,7 +10,7 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
             EnemyBullet balle({ enemies[i].enemy.x, enemies[i].enemy.y, 32.0f, 32.0f}, false);
             bullets.push_back(balle);
         }
-        if (enemies[i].isAlive && screen != Pause)
+        if (enemies[i].isAlive && screen != Pause || screen != Menu)
         {
             if (enemies[i].type != Boss || enemies[i].type == Boss && player.kills == enemies.size() - 1)
             {
@@ -46,50 +46,53 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
 
 void Enemy::enemyMovement(float dt, int largeur, int hauteur, float vitesse, bool& enCours, TypeScreen& screen, Player player)
 {
-    for (int i = 0; i < enemies.size(); ++i)
-    {
-        if (enemies[i].isAlive)
+    if(screen != Menu)
+    { 
+        for (int i = 0; i < enemies.size(); ++i)
         {
-            if (enemies[i].enemy.y <= 0 || seRecouvrent(enemies[i].enemy, player.player))
+            if (enemies[i].isAlive)
             {
-                screen = GameOver;
-            }
-            if (enemies[i].type == Type1 && screen != Pause)
-            {
-                enemies[i].enemy.y -= 0.2f * vitesse * dt;
-            }
-            if (enemies[i].type == Type2 && !enemies[i].right && screen != Pause)
-            {
-                enemies[i].enemy.x -= 0.3f * vitesse * dt;
-            }
-            if (enemies[i].type == Type2 && enemies[i].right && screen != Pause)
-            {
-                enemies[i].enemy.x += 0.3f * vitesse * dt;
-            }
-            if (enemies[i].type == Type2 && enemies[i].enemy.x <= 25)
-            {
-                enemies[i].right = true;
-            }
-            else if (enemies[i].type == Type2 && enemies[i].enemy.x >= largeur - enemies[i].enemy.w - 25)
-            {
-                enemies[i].right = false;
-            }
-            if (enemies[i].type == Type3 && screen != Pause)
-            {
-                enemies[i].enemy.y -= 0.1f * vitesse * dt;
-            }
-            if (enemies[i].type == Boss && !enemies[i].phase2 && screen != Pause)
-            {
-                enemies[i].enemy.y -= 0.1f * vitesse * dt;
-            }
-            else if (enemies[i].type == Boss && enemies[i].phase2 && screen != Pause)
-            {
-                enemies[i].enemy.y -= 0.3f * vitesse * dt;
-            }
-            if (enemies[i].type == Boss && enemies[i].HP <= 10)
-            {
-                enemies[i].attack = 5;
-                enemies[i].phase2 = true;
+                if (enemies[i].enemy.y <= 0 || seRecouvrent(enemies[i].enemy, player.player))
+                {
+                    screen = GameOver;
+                }
+                if (enemies[i].type == Type1 && screen != Pause || screen != Menu)
+                {
+                    enemies[i].enemy.y -= 0.2f * vitesse * dt;
+                }
+                if (enemies[i].type == Type2 && !enemies[i].right && screen != Pause || screen != Menu)
+                {
+                    enemies[i].enemy.x -= 0.3f * vitesse * dt;
+                }
+                if (enemies[i].type == Type2 && enemies[i].right && screen != Pause || screen != Menu)
+                {
+                    enemies[i].enemy.x += 0.3f * vitesse * dt;
+                }
+                if (enemies[i].type == Type2 && enemies[i].enemy.x <= 25)
+                {
+                    enemies[i].right = true;
+                }
+                else if (enemies[i].type == Type2 && enemies[i].enemy.x >= largeur - enemies[i].enemy.w - 25)
+                {
+                    enemies[i].right = false;
+                }
+                if (enemies[i].type == Type3 && screen != Pause || screen != Menu)
+                {
+                    enemies[i].enemy.y -= 0.1f * vitesse * dt;
+                }
+                if (enemies[i].type == Boss && !enemies[i].phase2 && screen != Pause || screen != Menu)
+                {
+                    enemies[i].enemy.y -= 0.1f * vitesse * dt;
+                }
+                else if (enemies[i].type == Boss && enemies[i].phase2 && screen != Pause || screen != Menu)
+                {
+                    enemies[i].enemy.y -= 0.3f * vitesse * dt;
+                }
+                if (enemies[i].type == Boss && enemies[i].HP <= 10)
+                {
+                    enemies[i].attack = 5;
+                    enemies[i].phase2 = true;
+                }
             }
         }
     }

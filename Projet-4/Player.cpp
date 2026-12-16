@@ -53,7 +53,7 @@ void Player::playerShoot(int hauteur, bool& enCours, Enemy& enemy, TypeScreen& s
 {
 	for (int i = 0; i < bullets.size(); ++i)
 	{
-		if (bullets[i].hasHit == false && screen != Pause)
+		if (bullets[i].hasHit == false && screen != Pause || screen != Menu)
 		{
 			bullets[i].balle.y += 7;
 		}

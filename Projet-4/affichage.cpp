@@ -2,14 +2,24 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, float dx)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, Menuplay& menu, float dx)
 {
     const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
     const std::string infoPV = " x " + std::to_string(jeu.player.HP);
-
+    if (screen == Menu)
+    {
+        SDL_RenderClear(render);
+        SDL_RenderTexture(render, texture[6], nullptr, &f.fondMenu_);
+        SDL_RenderTexture(render, texture[6], nullptr, &parallax.fondMenu_);
+        SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
+        SDL_RenderFillRect(render, &menu.title);
+        SDL_RenderFillRect(render, &menu.playButton.b);
+        SDL_RenderFillRect(render, &menu.quitButton.b);
+        return SDL_RenderPresent(render);
+    }
     if (screen == Game)
     {
-        SDL_RenderTexture(render, texture[0], nullptr, &f.fond_);
+        SDL_RenderTexture(render, texture[0], nullptr, &f.fondGame_);
         SDL_RenderTexture(render, texture[0], nullptr, &parallax.fond_);
         SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
         SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
@@ -40,13 +50,9 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
 
 void dessinerVictoire(SDL_Renderer* render, assets& f)
 {
-    SDL_RenderClear(render);
-    SDL_SetRenderDrawColor(render, 30, 0, 75, 255);
-    SDL_RenderFillRect(render, &f.gameOver_);
     SDL_SetRenderDrawColor(render, 0, 255, 0, 255);
     SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "VICTOIRE !");
     SDL_RenderPresent(render);
-
 }
 
 void dessinerDefaite(SDL_Renderer* render, assets& f)
@@ -96,14 +102,19 @@ bool dessinerBullet(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parall
     return true;
 }
 
+bool isFlipped(float dx)
+{
+    return dx < 0;
+}
+
+
 bool dessinerJoueur(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture, float dx)
 {
-    SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
-    if (dx > 0)
+    if (!isFlipped(dx))
     {
         return SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
     }
-    if (dx < 0)
+    else
     {
         return SDL_RenderTextureRotated(render,texture[4],nullptr,&jeu.player.player, 0.0, nullptr,SDL_FLIP_HORIZONTAL);
     }
