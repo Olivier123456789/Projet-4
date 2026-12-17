@@ -45,16 +45,26 @@ int main(int, char**)
         for (int i = 0; i < vagues; ++i)
         {
             jeu.loadWave(i, dossier, screen);
+
+
+
             bool enCours = true;
             while (enCours) {
+
                 const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
 
                 const Uint64 maintenant = SDL_GetTicksNS();
                 const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
                 precedent = maintenant;
+                if (screen == Menu)
+                {
+                    menuDemarrer(enCours, menu, screen);
+                }
+                if (screen == Game)
+                {
+                    jeu.gameplay(dt, largeur, hauteur, vitesse, enCours, screen);
+                }
 
-                menuDemarrer(enCours, menu, screen);
-                jeu.gameplay(dt, largeur, hauteur, vitesse, enCours, screen);
 
                 if (!enCours) break;
 
@@ -66,7 +76,7 @@ int main(int, char**)
                 parallaxe(rendu, asset, parallax, vitesse, dt, screen);
                 SDL_Delay(16);
 
-                
+
             }
             if (jeu.player.victories == vagues * niveaux)
             {
@@ -75,6 +85,7 @@ int main(int, char**)
             }
         }
     }
+    
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
     SDL_Quit();

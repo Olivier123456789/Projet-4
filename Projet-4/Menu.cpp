@@ -1,16 +1,17 @@
 #include "Menu.h"
 
-void menuDemarrer(bool& enCours, Menuplay& menu, TypeScreen screen)
+void menuDemarrer(bool& enCours, Menuplay& menu, TypeScreen& screen)
 {
 	SDL_Event a;
 	const bool* touches = SDL_GetKeyboardState(nullptr);
 	while (SDL_PollEvent(&a))
 	{
-		if (touches[SDL_SCANCODE_KP_ENTER] && menu.playButton.selected)
+		if (menu.playButton.selected && touches[SDL_SCANCODE_RETURN])
 		{
 			screen = Game;
+			break;
 		}
-		if (touches[SDL_SCANCODE_KP_ENTER] && menu.quitButton.selected)
+		if (menu.quitButton.selected && touches[SDL_SCANCODE_RETURN])
 		{
 			enCours = false;
 		}

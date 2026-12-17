@@ -18,5 +18,5 @@ struct Menuplay
 };
 
 
-void menuDemarrer(bool& enCours, Menuplay& menu, TypeScreen screen);
+void menuDemarrer(bool& enCours, Menuplay& menu, TypeScreen& screen);
 
