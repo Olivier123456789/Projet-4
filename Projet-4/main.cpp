@@ -31,6 +31,7 @@ int main(int, char**)
 
     Jeu jeu;
     Menuplay menu{ asset.pButton,true,asset.qButton,false };
+    Menupause menuP({ 300, 400, 200, 50 }, true, { 300, 500, 200, 50 }, false);
 	TypeScreen screen = Menu;
     std::string dossier;
     int vagues = 3;
@@ -60,6 +61,10 @@ int main(int, char**)
                 {
                     menuDemarrer(enCours, menu, screen);
                 }
+                if (screen == Pause)
+                {
+                    menuPause(enCours, menuP, screen);
+				}
                 if (screen == Game)
                 {
                     jeu.gameplay(dt, largeur, hauteur, vitesse, enCours, screen);
@@ -68,7 +73,7 @@ int main(int, char**)
 
                 if (!enCours) break;
 
-                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, menu, jeu.player.dx)) {
+                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, menu, menuP, jeu.player.dx)) {
                     SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
                     enCours = false;
                     break;

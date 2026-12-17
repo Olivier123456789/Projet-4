@@ -15,10 +15,6 @@ void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& scre
 		{
 			screen = Pause;
 		}
-		else if (screen == Pause && touches[SDL_SCANCODE_E])
-		{
-			screen = Game;
-		}
 		if (touches[SDL_SCANCODE_UP])
 		{
 			player.y = 35.0f;

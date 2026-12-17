@@ -10,6 +10,7 @@
 #include <chrono>
 #include <fstream>
 #include "Types.h"
+#include "Menu.h"
 
 struct Bullet
 {

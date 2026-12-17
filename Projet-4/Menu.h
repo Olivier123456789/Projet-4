@@ -18,5 +18,14 @@ struct Menuplay
 };
 
 
+struct Menupause
+{
+	Menupause(SDL_FRect resumeButton, bool bResumeButton, SDL_FRect quitButton, bool bQuitButton) :resumeButton(resumeButton, bResumeButton), quitButton(quitButton, bQuitButton) {}
+	Button resumeButton;
+	Button quitButton;
+};
+
 void menuDemarrer(bool& enCours, Menuplay& menu, TypeScreen& screen);
+
+void menuPause(bool& enCours, Menupause& menu, TypeScreen& screen);
 
