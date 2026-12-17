@@ -23,6 +23,7 @@ void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*>& texture)
     SDL_Texture* playerlife = chargerImage(rendu, "playerLives.png");
     SDL_Texture* enemy1 = chargerImage(rendu, "Enemy1.png");
     SDL_Texture* enemy2 = chargerImage(rendu, "Enemy2.png");
+    SDL_Texture* enemy3 = chargerImage(rendu, "Enemy3.png");
 
     texture.push_back(fond);
     texture.push_back(Ledge);
@@ -32,4 +33,5 @@ void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*>& texture)
     texture.push_back(playerlife);
     texture.push_back(enemy1);
     texture.push_back(enemy2);
+    texture.push_back(enemy3);
 }
