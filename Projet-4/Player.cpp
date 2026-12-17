@@ -15,14 +15,6 @@ void Player::playerMovement(const bool* touches, bool& enCours, Enemy enemy, Typ
 		{
 			screen = Pause;
 		}
-		else if (screen == Pause && touches[SDL_SCANCODE_E])
-		{
-			screen = Game;
-		}
-		if (touches[SDL_SCANCODE_J])
-		{
-			kills = enemy.enemies.size();
-		}
 		if (touches[SDL_SCANCODE_UP])
 		{
 			player.y = 35.0f;
@@ -57,7 +49,7 @@ void Player::playerShoot(int hauteur, bool& enCours, Enemy& enemy, TypeScreen& s
 {
 	for (int i = 0; i < bullets.size(); ++i)
 	{
-		if (bullets[i].hasHit == false && screen != Pause)
+		if (bullets[i].hasHit == false && screen != Pause || screen != Menu)
 		{
 			bullets[i].balle.y += 7;
 		}

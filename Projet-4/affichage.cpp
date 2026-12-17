@@ -2,14 +2,39 @@
 #include <cmath>
 #include <string>
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, float dx)
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, Menuplay& menu, Menupause& menuP, float dx)
 {
     const std::string infoScore = "SCORE : " + std::to_string(jeu.player.score);
     const std::string infoPV = " x " + std::to_string(jeu.player.HP);
-
+    if (screen == Menu)
+    {
+		SDL_RenderClear(render);
+        SDL_RenderTexture(render, texture[0], nullptr, &f.fondMenu_);
+        SDL_RenderTexture(render, texture[0], nullptr, &parallax.fondMenu_);
+        SDL_RenderTexture(render, texture[1], nullptr, &menu.playButton.b);
+        SDL_RenderTexture(render, texture[1], nullptr, &menu.quitButton.b);
+        SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
+        SDL_RenderDebugText(render, menu.title.x + 50, menu.title.y + 50, "MENU PRINCIPAL");
+        if(isSelectedMenuplay(menu))
+        {
+            SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
+            if (menu.playButton.selected)
+            {
+                SDL_RenderFillRect(render, &menu.playButton.b);
+            }
+            if (menu.quitButton.selected)
+            {
+                SDL_RenderFillRect(render, &menu.quitButton.b);
+            }
+		}
+        SDL_RenderDebugText(render, menu.playButton.b.x + 20, menu.playButton.b.y + 40, "JOUER");
+        SDL_RenderDebugText(render, menu.quitButton.b.x + 20, menu.quitButton.b.y + 40, "QUITTER");
+		return SDL_RenderPresent(render);
+    }
     if (screen == Game)
     {
-        SDL_RenderTexture(render, texture[0], nullptr, &f.fond_);
+        SDL_RenderClear(render);
+        SDL_RenderTexture(render, texture[0], nullptr, &f.fondGame_);
         SDL_RenderTexture(render, texture[0], nullptr, &parallax.fond_);
         SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[0]);
         SDL_RenderTexture(render, texture[1], nullptr, &jeu.platformes[1]);
@@ -30,7 +55,7 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
     if (screen == Pause)
     {
         SDL_SetRenderDrawColor(render, 0, 0, 0, 10);
-        dessinerPause(render, f);
+        dessinerPause(render, f, texture, menuP);
     }
     if (screen == GameOver)
     {
@@ -40,13 +65,9 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
 
 void dessinerVictoire(SDL_Renderer* render, assets& f)
 {
-    SDL_RenderClear(render);
-    SDL_SetRenderDrawColor(render, 30, 0, 75, 255);
-    SDL_RenderFillRect(render, &f.gameOver_);
     SDL_SetRenderDrawColor(render, 0, 255, 0, 255);
     SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "VICTOIRE !");
     SDL_RenderPresent(render);
-
 }
 
 void dessinerDefaite(SDL_Renderer* render, assets& f)
@@ -59,16 +80,27 @@ void dessinerDefaite(SDL_Renderer* render, assets& f)
     SDL_RenderPresent(render);
 }
 
-void dessinerPause(SDL_Renderer* render, assets& f)
+void dessinerPause(SDL_Renderer* render, assets& f, std::vector<SDL_Texture*>& texture, Menupause& menuP)
 {
-    SDL_SetRenderDrawBlendMode(render, SDL_BLENDMODE_BLEND);
-    SDL_SetRenderDrawColor(render, 0, 0, 0, 100);
-    SDL_RenderFillRect(render, &f.pause);
+    SDL_RenderTexture(render, texture[6], nullptr, &f.pause);
+    SDL_RenderTexture(render, texture[1], nullptr, &menuP.resumeButton.b);
+    SDL_RenderTexture(render, texture[1], nullptr, &menuP.quitButton.b);
     SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
-    SDL_RenderDebugText(render, f.texteGameover.x, f.texteGameover.y, "PAUSE");
-    SDL_RenderDebugText(render, f.texteGameover.x - 100, f.texteGameover.y + 30, "E : Reprendre la partie              Echap : Quitter le jeu");
-    SDL_RenderPresent(render);
-
+    SDL_RenderDebugText(render, menuP.resumeButton.b.x + 20, menuP.resumeButton.b.y + 40, "REPRENDRE");
+    SDL_RenderDebugText(render, menuP.quitButton.b.x + 20, menuP.quitButton.b.y + 40, "QUITTER");
+    if (isSelectedMenupause(menuP))
+    {
+        SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
+        if (menuP.resumeButton.selected)
+        {
+            SDL_RenderFillRect(render, &menuP.resumeButton.b);
+        }
+        if (menuP.quitButton.selected)
+        {
+            SDL_RenderFillRect(render, &menuP.quitButton.b);
+        }
+    }
+	SDL_RenderPresent(render);
 }
 
 bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen)
@@ -111,17 +143,31 @@ bool dessinerBullet(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parall
     return true;
 }
 
-bool dessinerJoueur(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture, float dx)
+bool isFlipped(float dx)
 {
-    SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
-    if (dx > 0)
-    {
-        return SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
-    }
-    if (dx < 0)
-    {
-        return SDL_RenderTextureRotated(render,texture[4],nullptr,&jeu.player.player, 0.0, nullptr,SDL_FLIP_HORIZONTAL);
-    }
+    return dx < 0;
 }
 
- 
+
+bool dessinerJoueur(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture, float dx)
+{
+    if(isFlipped(dx))
+    {
+        SDL_RenderTextureRotated(render, texture[4], nullptr, &jeu.player.player, 0.0, nullptr, SDL_FLIP_HORIZONTAL);
+    }
+    else
+    {
+        SDL_RenderTexture(render, texture[4], nullptr, &jeu.player.player);
+	}
+    return true;
+}
+
+bool isSelectedMenuplay(Menuplay& menu)
+{
+    return menu.playButton.selected || menu.quitButton.selected;
+}
+
+bool isSelectedMenupause(Menupause& menuP)
+{
+    return menuP.resumeButton.selected || menuP.quitButton.selected;
+}

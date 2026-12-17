@@ -10,7 +10,7 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
             EnemyBullet balle({ enemies[i].enemy.x, enemies[i].enemy.y, 32.0f, 32.0f}, false);
             bullets.push_back(balle);
         }
-        if (enemies[i].isAlive && screen != Pause)
+        if (enemies[i].isAlive && screen != Pause || screen != Menu)
         {
             if (enemies[i].type != Boss || enemies[i].type == Boss && player.kills == enemies.size() - 1)
             {
@@ -43,7 +43,6 @@ void Enemy::enemyShoot(bool& enCours, int hauteur, Player& player, TypeScreen& s
             {
                 player.isAlive = false;
                 screen = GameOver;
-                enCours = false;
             }
         }
     }

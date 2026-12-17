@@ -19,7 +19,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse,bool& enCou
     player.playerMovement(touches, enCours, enemy, screen);
     enemy.enemyShoot(enCours, hauteur, player, screen);
     enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);
-    if (longueur > 0.0f && screen != Pause) {
+    if (longueur > 0.0f && screen != Pause && screen != Menu) {
         player.player.x += player.dx / longueur * vitesse * dt;
     }
     player.player.x = std::clamp(player.player.x, 25.0f, largeur - player.player.w - 25.0f);
@@ -101,11 +101,11 @@ void Jeu::lectureFichier(std::string file)
 
 void Jeu::loadLevel(int j, std::string& dossier, TypeScreen& screen)
 {
-    if (j == 0 && screen != GameOver)
+    if (j == 0)
     {
         dossier = "assets/Niveau1/";
     }
-    else if (j == 1 && screen != GameOver)
+    else if (j == 1)
     {
         dossier = "assets/Niveau2/";
     }
@@ -113,17 +113,17 @@ void Jeu::loadLevel(int j, std::string& dossier, TypeScreen& screen)
 
 void Jeu::loadWave(int i,std::string dossier, TypeScreen& screen)
 {
-    if (i == 0 && screen != GameOver)
+    if (i == 0)
     {
         std::string file = dossier + "Vague1.txt";
         lectureFichier(file);
     }
-    else if (i == 1 && screen != GameOver)
+    else if (i == 1)
     {
         std::string file = dossier + "Vague2.txt";
         lectureFichier(file);
     }
-    else if (i == 2 && screen != GameOver)
+    else if (i == 2)
     {
         std::string file = dossier + "Vague3.txt";
         lectureFichier(file);

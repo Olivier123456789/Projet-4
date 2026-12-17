@@ -171,6 +171,7 @@ copy /Y "C:\Dev\SDL3-3.4.20\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"</Command>
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Jeu.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="assets.cpp" />
     <ClCompile Include="parallaxe.cpp" />
@@ -179,6 +180,7 @@ copy /Y "C:\Dev\SDL3-3.4.20\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"</Command>
     <ClInclude Include="affichage.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Jeu.h" />
+    <ClInclude Include="Menu.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Types.h" />
     <ClInclude Include="assets.h" />

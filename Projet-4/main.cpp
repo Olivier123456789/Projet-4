@@ -19,7 +19,7 @@ int main(int, char**)
 
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
-    if (!SDL_CreateWindowAndRenderer("Decouverte SDL", largeur, hauteur,
+    if (!SDL_CreateWindowAndRenderer("Bug Extermination", largeur, hauteur,
         0, &fenetre, &rendu)) {
         SDL_Log("Creation de la fenetre : %s", SDL_GetError());
         SDL_Quit();
@@ -30,7 +30,9 @@ int main(int, char**)
     chargerImages(rendu, texture);
 
     Jeu jeu;
-	TypeScreen screen = Game;
+    Menuplay menu{ asset.pButton,true,asset.qButton,false };
+    Menupause menuP({ 300, 400, 200, 50 }, true, { 300, 500, 200, 50 }, false);
+	TypeScreen screen = Menu;
     std::string dossier;
     int vagues = 3;
     int niveaux = 2;
@@ -44,6 +46,9 @@ int main(int, char**)
         for (int i = 0; i < vagues; ++i)
         {
             jeu.loadWave(i, dossier, screen);
+
+
+
             bool enCours = true;
             while (enCours) {
 
@@ -52,30 +57,40 @@ int main(int, char**)
                 const Uint64 maintenant = SDL_GetTicksNS();
                 const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
                 precedent = maintenant;
+                if (screen == Menu)
+                {
+                    menuDemarrer(enCours, menu, screen);
+                }
+                if (screen == Pause)
+                {
+                    menuPause(enCours, menuP, screen);
+				}
+                if (screen == Game)
+                {
+                    jeu.gameplay(dt, largeur, hauteur, vitesse, enCours, screen);
+                }
 
-                jeu.gameplay(dt, largeur, hauteur, vitesse, enCours, screen);
 
                 if (!enCours) break;
 
-                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, jeu.player.dx)) {
+                if (!dessiner(rendu, jeu, asset, parallax, texture, screen, menu, menuP, jeu.player.dx)) {
                     SDL_Log("Erreur lors du rendu : %s", SDL_GetError());
                     enCours = false;
                     break;
                 }
                 parallaxe(rendu, asset, parallax, vitesse, dt, screen);
                 SDL_Delay(16);
-                
+
+
+            }
+            if (jeu.player.victories == vagues * niveaux)
+            {
+                dessinerVictoire(rendu, asset);
+                SDL_Delay(10000);
             }
         }
     }
-        
-    if (screen == Victory)
-    {
-        dessinerVictoire(rendu, asset);
-        SDL_Delay(4000);
-    }
     
-
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
     SDL_Quit();
