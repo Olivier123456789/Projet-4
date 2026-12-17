@@ -1,9 +1,9 @@
 #include "Player.h"
 #include "Enemy.h"
 
-void Player::playerMovement(const bool* touches, bool& enCours, TypeScreen& screen)
+void Player::playerMovement(const bool* touches, bool& enCours, Enemy enemy, TypeScreen& screen)
 {
-	int maxbullet = 100;
+	int maxbullet = 6;
 	SDL_Event e;
 	while (SDL_PollEvent(&e)) {
 		if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))

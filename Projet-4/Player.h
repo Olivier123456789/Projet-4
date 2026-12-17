@@ -27,15 +27,15 @@ public:
 	std::vector<Bullet> bullets;
 	float dx;
 	float dy;
-	int HP = 100000;
-	int attack = 4;
+	int HP = 15;
+	int attack = 1;
 	int kills = 0;
 	int score = 0;
 	int  victories = 0;
 	bool isAlive = true;
 	bool isHit = false;
 	bool canshoot = true;
-	void playerMovement(const bool* touches, bool& enCours, TypeScreen& screen);
+	void playerMovement(const bool* touches, bool& enCours, Enemy enemy, TypeScreen& screen);
 	void playerShoot(int hauteur, bool& enCours, Enemy& enemy, TypeScreen& screen);
 	bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
 };

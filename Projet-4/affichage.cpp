@@ -109,8 +109,23 @@ bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& paralla
         if (jeu.enemy.enemies[i].isAlive && jeu.enemy.enemies[i].type != Boss ||
             jeu.enemy.enemies[i].isAlive && jeu.enemy.enemies[i].type == Boss && jeu.player.kills == jeu.enemy.enemies.size()-1) 
         {
-            SDL_RenderFillRect(render, &jeu.enemy.enemies[i].enemy);
-            SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemy.bullets[i].balle.x, jeu.enemy.bullets[i].balle.y, jeu.enemy.bullets[i].balle.h, jeu.enemy.bullets[i].balle.w));
+            int o = 0;
+            if (jeu.enemy.enemies[i].type == Type1) { o = 6; }
+            if (jeu.enemy.enemies[i].type == Type2) { o = 7; }
+            if (jeu.enemy.enemies[i].type == Type3) { o = 8; }
+            SDL_RenderTexture(render, texture[o], nullptr, new SDL_FRect(jeu.enemy.enemies[i].enemy.x, jeu.enemy.enemies[i].enemy.y, jeu.enemy.enemies[i].enemy.w, jeu.enemy.enemies[i].enemy.h));
+            //SDL_RenderFillRect(render, &jeu.enemy.enemies[i].enemy);
+            SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemy.bullets[i].balle.x, jeu.enemy.bullets[i].balle.y,
+                jeu.enemy.bullets[i].balle.h, jeu.enemy.bullets[i].balle.w));
+            if (jeu.enemy.bosscount > 0 && jeu.player.kills == jeu.enemy.enemies.size() - 1)
+            {
+                for (int j = 0; j < jeu.enemy.bosscount; ++j)
+                {
+                    if(jeu.enemy.bossbullets.size() != 0)
+                        SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemy.bossbullets[j].balle.x, jeu.enemy.bossbullets[j].balle.y,
+                            jeu.enemy.bossbullets[j].balle.h, jeu.enemy.bossbullets[j].balle.w));
+                }
+            }   
         }
     }
 	return true;
@@ -122,7 +137,7 @@ bool dessinerBullet(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parall
     {
         if (jeu.player.bullets.size() > 0 && jeu.player.bullets[j].hasHit == false)
         {
-            SDL_RenderTexture(render, texture[2], nullptr, new SDL_FRect(jeu.player.bullets[j].balle.x, jeu.player.bullets[j].balle.y, jeu.player.bullets[j].balle.h, jeu.player.bullets[j].balle.w));
+            SDL_RenderTexture(render, texture[2], nullptr, new SDL_FRect(jeu.player.bullets[j].balle.x, jeu.player.bullets[j].balle.y, jeu.player.bullets[j].balle.w, jeu.player.bullets[j].balle.h));
         }
     }
     return true;

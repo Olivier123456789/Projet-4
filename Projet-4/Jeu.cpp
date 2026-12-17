@@ -16,7 +16,7 @@ void Jeu::gameplay(float dt, int largeur, int hauteur, float vitesse,bool& enCou
     player.dy = 0.0f;
     const float longueur = std::sqrt(player.dx * player.dx);
 
-    player.playerMovement(touches, enCours, screen);
+    player.playerMovement(touches, enCours, enemy, screen);
     enemy.enemyShoot(enCours, hauteur, player, screen);
     enemy.enemyMovement(dt, largeur, hauteur, vitesse, enCours, screen, player);
     if (longueur > 0.0f && screen != Pause && screen != Menu) {
@@ -62,16 +62,16 @@ void Jeu::lectureFichier(std::string file)
                 }
                 else if (enemy.enemies[num].type == Type3) {
                     enemy.enemies[num].HP = 6;
-                    enemy.enemies[num].attack = 2;
                     enemy.enemies[num].enemy.w = 35.0f;
                     enemy.enemies[num].enemy.h = 75.0f;
                 }
                 if (enemy.enemies[num].type == Boss)
                 {
                     enemy.enemies[num].HP = 20;
-                    enemy.enemies[num].attack = 3;
+                    enemy.enemies[num].attack = 2;
                     enemy.enemies[num].enemy.w = 50.0f;
                     enemy.enemies[num].enemy.h = 100.0f;
+                    enemy.bosscount = nummax - 2;
                 }
                 if (enemy.enemies[num].enemy.x < 25.0f) {
                     enemy.enemies[num].enemy.x = 25.0f;
