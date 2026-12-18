@@ -41,11 +41,11 @@ void menuPause(bool& enCours, Menupause& menu, TypeScreen& screen)
 		{
 			screen = Menu;
 		}
-		if (touches[SDL_SCANCODE_RIGHT])
+		if (touches[SDL_SCANCODE_DOWN])
 		{
 			menu.quitButton.selected = true, menu.resumeButton.selected = false;
 		}
-		if (touches[SDL_SCANCODE_LEFT])
+		if (touches[SDL_SCANCODE_UP])
 		{
 			menu.quitButton.selected = false, menu.resumeButton.selected = true;
 		}

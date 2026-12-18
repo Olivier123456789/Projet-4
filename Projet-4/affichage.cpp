@@ -11,24 +11,21 @@ bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, st
 		SDL_RenderClear(render);
         SDL_RenderTexture(render, texture[0], nullptr, &f.fondMenu_);
         SDL_RenderTexture(render, texture[0], nullptr, &parallax.fondMenu_);
-        SDL_RenderTexture(render, texture[1], nullptr, &menu.playButton.b);
-        SDL_RenderTexture(render, texture[1], nullptr, &menu.quitButton.b);
+        SDL_RenderTexture(render, texture[10], nullptr, &menu.playButton.b);
+        SDL_RenderTexture(render, texture[12], nullptr, &menu.quitButton.b);
         SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
         SDL_RenderDebugText(render, menu.title.x + 50, menu.title.y + 50, "MENU PRINCIPAL");
         if(isSelectedMenuplay(menu))
         {
-            SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
             if (menu.playButton.selected)
             {
-                SDL_RenderFillRect(render, &menu.playButton.b);
+                SDL_RenderTexture(render, texture[11], nullptr, &menu.playButton.b);
             }
             if (menu.quitButton.selected)
             {
-                SDL_RenderFillRect(render, &menu.quitButton.b);
+                SDL_RenderTexture(render, texture[13], nullptr, &menu.quitButton.b);
             }
 		}
-        SDL_RenderDebugText(render, menu.playButton.b.x + 20, menu.playButton.b.y + 40, "JOUER");
-        SDL_RenderDebugText(render, menu.quitButton.b.x + 20, menu.quitButton.b.y + 40, "QUITTER");
 		return SDL_RenderPresent(render);
     }
     if (screen == Game)
@@ -83,21 +80,17 @@ void dessinerDefaite(SDL_Renderer* render, assets& f)
 void dessinerPause(SDL_Renderer* render, assets& f, std::vector<SDL_Texture*>& texture, Menupause& menuP)
 {
     SDL_RenderTexture(render, texture[6], nullptr, &f.pause);
-    SDL_RenderTexture(render, texture[1], nullptr, &menuP.resumeButton.b);
-    SDL_RenderTexture(render, texture[1], nullptr, &menuP.quitButton.b);
-    SDL_SetRenderDrawColor(render, 255, 255, 255, 255);
-    SDL_RenderDebugText(render, menuP.resumeButton.b.x + 20, menuP.resumeButton.b.y + 40, "REPRENDRE");
-    SDL_RenderDebugText(render, menuP.quitButton.b.x + 20, menuP.quitButton.b.y + 40, "QUITTER");
+    SDL_RenderTexture(render, texture[14], nullptr, &menuP.resumeButton.b);
+    SDL_RenderTexture(render, texture[12], nullptr, &menuP.quitButton.b);
     if (isSelectedMenupause(menuP))
     {
-        SDL_SetRenderDrawColor(render, 255, 0, 0, 255);
         if (menuP.resumeButton.selected)
         {
-            SDL_RenderFillRect(render, &menuP.resumeButton.b);
+            SDL_RenderTexture(render, texture[15], nullptr, &menuP.resumeButton.b);
         }
         if (menuP.quitButton.selected)
         {
-            SDL_RenderFillRect(render, &menuP.quitButton.b);
+            SDL_RenderTexture(render, texture[13], nullptr, &menuP.quitButton.b);
         }
     }
 	SDL_RenderPresent(render);
@@ -110,9 +103,10 @@ bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& paralla
             jeu.enemy.enemies[i].isAlive && jeu.enemy.enemies[i].type == Boss && jeu.player.kills == jeu.enemy.enemies.size()-1) 
         {
             int o = 0;
-            if (jeu.enemy.enemies[i].type == Type1) { o = 6; }
-            if (jeu.enemy.enemies[i].type == Type2) { o = 7; }
-            if (jeu.enemy.enemies[i].type == Type3) { o = 8; }
+            if (jeu.enemy.enemies[i].type == Type1) { o = 7; }
+            if (jeu.enemy.enemies[i].type == Type2) { o = 8; }
+            if (jeu.enemy.enemies[i].type == Type3) { o = 9; }
+            if (jeu.enemy.enemies[i].type == Boss) { o = 17; }
             SDL_RenderTexture(render, texture[o], nullptr, new SDL_FRect(jeu.enemy.enemies[i].enemy.x, jeu.enemy.enemies[i].enemy.y, jeu.enemy.enemies[i].enemy.w, jeu.enemy.enemies[i].enemy.h));
             //SDL_RenderFillRect(render, &jeu.enemy.enemies[i].enemy);
             SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemy.bullets[i].balle.x, jeu.enemy.bullets[i].balle.y,
