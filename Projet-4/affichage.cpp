@@ -106,7 +106,7 @@ bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& paralla
             if (jeu.enemy.enemies[i].type == Type1) { o = 7; }
             if (jeu.enemy.enemies[i].type == Type2) { o = 8; }
             if (jeu.enemy.enemies[i].type == Type3) { o = 9; }
-            if (jeu.enemy.enemies[i].type == Boss) { o = 17; }
+            if (jeu.enemy.enemies[i].type == Boss) { o = 16; }
             SDL_RenderTexture(render, texture[o], nullptr, new SDL_FRect(jeu.enemy.enemies[i].enemy.x, jeu.enemy.enemies[i].enemy.y, jeu.enemy.enemies[i].enemy.w, jeu.enemy.enemies[i].enemy.h));
             //SDL_RenderFillRect(render, &jeu.enemy.enemies[i].enemy);
             SDL_RenderTexture(render, texture[3], nullptr, new SDL_FRect(jeu.enemy.bullets[i].balle.x, jeu.enemy.bullets[i].balle.y,
