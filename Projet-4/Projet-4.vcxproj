@@ -138,8 +138,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     </Manifest>
     <PostBuildEvent>
       <Command>copy /Y "C:\Dev\SDL3_image-3.4.10\lib\x64\SDL3_image.dll" "$(TargetDir)SDL3_image.dll"
-copy /Y "C:\Dev\SDL3-3.4.20\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"
-xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
+copy /Y "C:\Dev\SDL3-3.4.20\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -164,17 +163,28 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     </Manifest>
     <PostBuildEvent>
       <Command>copy /Y "C:\Dev\SDL3_image-3.4.10\lib\x64\SDL3_image.dll" "$(TargetDir)SDL3_image.dll"
-xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
+copy /Y "C:\Dev\SDL3-3.4.20\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="affichage.cpp" />
+    <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Jeu.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Menu.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="assets.cpp" />
+    <ClCompile Include="parallaxe.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="affichage.h" />
+    <ClInclude Include="Enemy.h" />
     <ClInclude Include="Jeu.h" />
+    <ClInclude Include="Menu.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="Types.h" />
+    <ClInclude Include="assets.h" />
+    <ClInclude Include="parallaxe.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

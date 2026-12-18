@@ -1,29 +1,32 @@
 #pragma once
+#include "Player.h"
+#include "Enemy.h"
 #include "Jeu.h"
+#include "assets.h"
+#include "parallaxe.h"
+#include "Menu.h"
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 
-struct assets
-{
-	SDL_FRect fond_{ 0,0,700,900 };
-	SDL_FRect border1_{ -675,0,700,900 };
-	SDL_FRect border2_{ 675,0,700,900 };
-};
+bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen, Menuplay& menu, Menupause& menuP, float dx);
 
-struct Parallaxe
-{
-	SDL_FRect fond_{ 0,900,700,900 };
-	SDL_FRect border1_{ -675,900,700,900 };
-	SDL_FRect border2_{ 675,900,700,900 };
-};
 
-bool dessiner(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture);
+bool dessinerBullet(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen);
 
-SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom);
+void dessinerVictoire(SDL_Renderer* render, assets& f);
+void dessinerDefaite(SDL_Renderer* render, assets& f);
+void dessinerPause(SDL_Renderer* render, assets& f, std::vector<SDL_Texture*>& texture, Menupause& menuP);
 
-void chargerImages(SDL_Renderer* rendu, std::vector<SDL_Texture*>& texture);
+bool isFlipped(float dx);
+bool isSelectedMenuplay(Menuplay& menu);
+bool isSelectedMenupause(Menupause& menuP);
 
-void parallaxe(SDL_Renderer* rendu, assets& f, Parallaxe& p, float vitesse, float dt);
+bool dessinerEnemy(SDL_Renderer* render, Jeu& jeu, assets& f, Parallaxe& parallax, std::vector<SDL_Texture*>& texture, TypeScreen screen);
+bool dessinerJoueur(SDL_Renderer* render, Jeu& jeu, assets& f, std::vector<SDL_Texture*>& texture, float dx);
+
+
+
+
 
 
 
